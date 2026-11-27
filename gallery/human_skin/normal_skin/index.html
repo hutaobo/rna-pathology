@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script defer src="/assets/site.js"></script>
+  <link rel="icon" href="/favicon.ico" />
+
+  <title>Normal Skin | RNA-Pathology</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Normal human skin: tissue structures detected from Xenium spatial RNA data, overlaid on H&E, with an interactive structure and marker-gene viewer."
+  />
+
+  <style>
+    /* Page-scoped styling only (won't affect global header/footer) */
+    .page-wrap { max-width: 1100px; margin: 0 auto; padding: 44px 20px 80px; }
+    .page-title { margin: 0 0 8px; font-size: 2.2rem; line-height: 1.15; letter-spacing: -0.02em; }
+    .page-subtitle { margin: 0 0 18px; color: var(--muted, rgba(231, 236, 245, 0.72)); line-height: 1.6; }
+    .crumbs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 22px; font-size: 0.95rem;
+      color: var(--muted, rgba(231, 236, 245, 0.72)); }
+    .crumbs a { color: var(--primary, #7aa7ff); text-decoration: none; font-weight: 700; }
+    .crumbs a:hover { text-decoration: underline; }
+    .card { background: var(--surface, #11182a); border: 1px solid var(--border, rgba(231, 236, 245, 0.14));
+      border-radius: 14px; padding: 18px 18px 16px; box-shadow: 0 14px 40px rgba(0,0,0,0.28); margin-top: 18px; }
+    .card h2 { margin: 0 0 8px; font-size: 1.25rem; color: var(--text, #e7ecf5); letter-spacing: -0.01em; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .pill { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; font-size: 0.85rem;
+      font-weight: 700; border: 1px solid var(--border, rgba(231, 236, 245, 0.14));
+      color: var(--muted, rgba(231, 236, 245, 0.72)); background: rgba(255,255,255,0.04); }
+    .desc { margin: 0 0 16px; color: var(--muted, rgba(231, 236, 245, 0.72)); line-height: 1.65; }
+    .figure { margin: 0; }
+    .figure a { display: block; background: #fff; border-radius: 10px; overflow: hidden; }
+    .figure img { display: block; width: 100%; height: auto; }
+    .figure figcaption { margin-top: 12px; color: var(--muted, rgba(231, 236, 245, 0.72)); font-size: 0.95rem; line-height: 1.65; }
+    .structures { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); color: var(--text, #e7ecf5); }
+    .structures li { display: flex; align-items: center; gap: 10px; }
+    .swatch { flex: 0 0 auto; width: 22px; height: 4px; border-radius: 2px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 10px;
+      font-weight: 800; text-decoration: none; border: 1px solid var(--border, rgba(231, 236, 245, 0.14));
+      transition: transform 0.15s ease, filter 0.15s ease; user-select: none; }
+    .btn-primary { background: var(--primary, #7aa7ff); color: #0b0f1a; border-color: transparent; }
+    .btn-ghost { background: transparent; color: var(--text, #e7ecf5); }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .note { margin-top: 22px; color: var(--muted, rgba(231, 236, 245, 0.72)); font-size: 0.92rem; line-height: 1.6; }
+    .note a { color: var(--primary, #7aa7ff); }
+  </style>
+</head>
+
+<body>
+  <main class="page-wrap">
+    <div class="crumbs">
+      <a href="/database.html">← Database</a>
+      <span>•</span>
+      <a href="/gallery/index.html">All Galleries (Hub)</a>
+      <span>•</span>
+      <span>Human Skin</span>
+      <span>•</span>
+      <span>Normal Skin</span>
+    </div>
+
+    <h1 class="page-title">Normal Skin</h1>
+    <p class="page-subtitle">
+      Tissue structures found from spatial RNA data alone, shown on the matching H&amp;E section.
+    </p>
+    <div class="meta">
+      <span class="pill">Organ: Skin</span>
+      <span class="pill">Platform: Xenium</span>
+      <span class="pill">Non-diseased</span>
+      <span class="pill">60,979 cells</span>
+    </div>
+
+    <section class="card" aria-label="Structures on H&E">
+      <h2>Structures on H&amp;E</h2>
+      <figure class="figure">
+        <a href="skin_structures_he.png" target="_blank" rel="noopener">
+          <img src="skin_structures_he.png" width="3463" height="1305"
+               alt="H&E section of normal human skin with coloured outlines of six tissue structures: epidermis, basal epidermis and dermo-epidermal junction, perivascular immune cells, smooth muscle bundles, blood vessels and lymphatic vessels." />
+        </a>
+        <figcaption>
+          Non-diseased human skin. Coloured outlines are structures detected by HistoSeg from the Xenium data
+          (cell positions and RNA counts) and named from their marker genes. The H&amp;E image was not used for
+          detection or naming; it is shown only as an overlay. Each leader line points to one patch of a structure,
+          and all outlines of the same colour belong to that structure. The reticular dermis, which fills most of
+          the section, is not outlined. Scale bar, 1 mm. Click the image to open it at full size.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="card" aria-label="Structures and marker genes">
+      <h2>Structures and marker genes</h2>
+      <ul class="structures">
+        <li><span class="swatch" style="background:#E69F00"></span>Epidermis</li>
+        <li><span class="swatch" style="background:#1f5fa8"></span>Basal epidermis / dermo-epidermal junction</li>
+        <li><span class="swatch" style="background:#CC3399"></span>Perivascular immune cells</li>
+        <li><span class="swatch" style="background:#00A6D6"></span>Smooth muscle bundles</li>
+        <li><span class="swatch" style="background:#D55E00"></span>Blood vessels</li>
+        <li><span class="swatch" style="background:#117733"></span>Lymphatic vessels</li>
+      </ul>
+      <p class="desc">
+        The interactive viewer shows every cell and structure of this section, with the marker genes of each
+        structure. It is a single 14&nbsp;MB page and can take a few seconds to load. Structures are numbered in
+        the viewer; the names above are not shown there.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="viewer.html">Open the gene viewer</a>
+        <a class="btn btn-ghost" href="/gallery/index.html">Back to hub</a>
+      </div>
+    </section>
+
+    <p class="note">
+      Data: 10x Genomics public Xenium dataset of human skin (Human Multi-Tissue and Cancer Panel), BioImage Archive
+      accession S-BIAD2146. H&amp;E preview registered to the Xenium coordinates by
+      <a href="https://genomics.virus.kyoto-u.ac.jp/deepspacedb/" target="_blank" rel="noopener">DeepSpaceDB</a>.
+      Structure names are a research reading of marker genes and have not been confirmed as a diagnosis.
+      Educational resource only — not clinical advice.
+    </p>
+  </main>
+</body>
+</html>
