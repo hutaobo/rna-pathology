@@ -10,42 +10,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Normal human skin: tissue structures detected from Xenium spatial RNA data, overlaid on H&E, with an interactive structure and marker-gene viewer."
+    content="Normal human skin: H&E with tissue structures detected from Xenium spatial RNA data. Pick a gene to plot its expression on the section."
   />
 
   <style>
     /* Page-scoped styling only (won't affect global header/footer) */
-    .page-wrap { max-width: 1100px; margin: 0 auto; padding: 44px 20px 80px; }
-    .page-title { margin: 0 0 8px; font-size: 2.2rem; line-height: 1.15; letter-spacing: -0.02em; }
-    .page-subtitle { margin: 0 0 18px; color: var(--muted, rgba(231, 236, 245, 0.72)); line-height: 1.6; }
-    .crumbs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 22px; font-size: 0.95rem;
+    .page-wrap { max-width: 1280px; margin: 0 auto; padding: 28px 16px 60px; }
+    .crumbs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; font-size: 0.95rem;
       color: var(--muted, rgba(231, 236, 245, 0.72)); }
     .crumbs a { color: var(--primary, #7aa7ff); text-decoration: none; font-weight: 700; }
     .crumbs a:hover { text-decoration: underline; }
-    .card { background: var(--surface, #11182a); border: 1px solid var(--border, rgba(231, 236, 245, 0.14));
-      border-radius: 14px; padding: 18px 18px 16px; box-shadow: 0 14px 40px rgba(0,0,0,0.28); margin-top: 18px; }
-    .card h2 { margin: 0 0 8px; font-size: 1.25rem; color: var(--text, #e7ecf5); letter-spacing: -0.01em; }
-    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
-    .pill { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; font-size: 0.85rem;
-      font-weight: 700; border: 1px solid var(--border, rgba(231, 236, 245, 0.14));
-      color: var(--muted, rgba(231, 236, 245, 0.72)); background: rgba(255,255,255,0.04); }
-    .desc { margin: 0 0 16px; color: var(--muted, rgba(231, 236, 245, 0.72)); line-height: 1.65; }
-    .figure { margin: 0; }
-    .figure a { display: block; background: #fff; border-radius: 10px; overflow: hidden; }
-    .figure img { display: block; width: 100%; height: auto; }
-    .figure figcaption { margin-top: 12px; color: var(--muted, rgba(231, 236, 245, 0.72)); font-size: 0.95rem; line-height: 1.65; }
-    .structures { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 8px;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); color: var(--text, #e7ecf5); }
-    .structures li { display: flex; align-items: center; gap: 10px; }
-    .swatch { flex: 0 0 auto; width: 22px; height: 4px; border-radius: 2px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 10px;
-      font-weight: 800; text-decoration: none; border: 1px solid var(--border, rgba(231, 236, 245, 0.14));
-      transition: transform 0.15s ease, filter 0.15s ease; user-select: none; }
-    .btn-primary { background: var(--primary, #7aa7ff); color: #0b0f1a; border-color: transparent; }
-    .btn-ghost { background: transparent; color: var(--text, #e7ecf5); }
-    .btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
-    .note { margin-top: 22px; color: var(--muted, rgba(231, 236, 245, 0.72)); font-size: 0.92rem; line-height: 1.6; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 0 0 12px; }
+    .bar label { color: var(--muted, rgba(231, 236, 245, 0.72)); font-size: 0.9rem; font-weight: 700; }
+    .bar input[type="text"] { width: 150px; padding: 8px 10px; border-radius: 10px; font: inherit; font-weight: 700;
+      color: var(--text, #e7ecf5); background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border, rgba(231, 236, 245, 0.22)); }
+    .bar input[type="text"]:focus { outline: 2px solid var(--primary, #7aa7ff); outline-offset: 1px; }
+    .bar input[type="range"] { width: 110px; vertical-align: middle; }
+    .btn { padding: 8px 12px; border-radius: 10px; font: inherit; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+      color: var(--text, #e7ecf5); background: transparent; border: 1px solid var(--border, rgba(231, 236, 245, 0.22)); }
+    .btn:hover { filter: brightness(1.2); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+    .chips span { color: var(--muted, rgba(231, 236, 245, 0.72)); font-size: 0.85rem; }
+    .chip-g { padding: 4px 9px; border-radius: 999px; font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      color: var(--text, #e7ecf5); background: rgba(255,255,255,0.04); border: 1px solid; }
+    .chip-g:hover { background: rgba(255,255,255,0.12); }
+    .stage { position: relative; background: #fff; border-radius: 12px; overflow: hidden; touch-action: none; }
+    .stage canvas { display: block; width: 100%; cursor: grab; }
+    .stage canvas:active { cursor: grabbing; }
+    .legend { position: absolute; right: 12px; top: 10px; padding: 8px 10px; border-radius: 8px; font-size: 12px;
+      color: #222; background: rgba(255,255,255,0.9); border: 1px solid #ddd; display: none; }
+    .legend b { display: block; margin-bottom: 4px; }
+    .legend .ramp { width: 150px; height: 10px; border-radius: 3px; }
+    .legend .ticks { display: flex; justify-content: space-between; margin-top: 2px; }
+    .status { position: absolute; left: 12px; top: 10px; font-size: 12px; color: #555; }
+    .note { margin-top: 14px; color: var(--muted, rgba(231, 236, 245, 0.72)); font-size: 0.9rem; line-height: 1.6; }
     .note a { color: var(--primary, #7aa7ff); }
   </style>
 </head>
@@ -62,62 +61,190 @@
       <span>Normal Skin</span>
     </div>
 
-    <h1 class="page-title">Normal Skin</h1>
-    <p class="page-subtitle">
-      Tissue structures found from spatial RNA data alone, shown on the matching H&amp;E section.
-    </p>
-    <div class="meta">
-      <span class="pill">Organ: Skin</span>
-      <span class="pill">Platform: Xenium</span>
-      <span class="pill">Non-diseased</span>
-      <span class="pill">60,979 cells</span>
+    <div class="bar">
+      <label for="gene">Gene to plot</label>
+      <input id="gene" type="text" list="genes" placeholder="e.g. MYH11" autocomplete="off" spellcheck="false" />
+      <datalist id="genes"></datalist>
+      <button class="btn" id="clear" type="button">Clear gene</button>
+      <label for="alpha">H&amp;E</label>
+      <input id="alpha" type="range" min="0" max="100" value="100" />
+      <label><input id="outlines" type="checkbox" checked /> Structures</label>
+      <button class="btn" id="fit" type="button">Reset view</button>
+    </div>
+    <div class="chips" id="chips"><span>Marker genes:</span></div>
+
+    <div class="stage" id="stage">
+      <canvas id="cv"></canvas>
+      <div class="status" id="status">Loading…</div>
+      <div class="legend" id="legend">
+        <b id="lgTitle"></b>
+        <div class="ramp" id="ramp"></div>
+        <div class="ticks"><span>1</span><span id="lgMax"></span></div>
+      </div>
     </div>
 
-    <section class="card" aria-label="Structures on H&E">
-      <h2>Structures on H&amp;E</h2>
-      <figure class="figure">
-        <a href="skin_structures_he.png" target="_blank" rel="noopener">
-          <img src="skin_structures_he.png" width="3463" height="1305"
-               alt="H&E section of normal human skin with coloured outlines of six tissue structures: epidermis, basal epidermis and dermo-epidermal junction, perivascular immune cells, smooth muscle bundles, blood vessels and lymphatic vessels." />
-        </a>
-        <figcaption>
-          Non-diseased human skin. Coloured outlines are structures detected by HistoSeg from the Xenium data
-          (cell positions and RNA counts) and named from their marker genes. The H&amp;E image was not used for
-          detection or naming; it is shown only as an overlay. Each leader line points to one patch of a structure,
-          and all outlines of the same colour belong to that structure. The reticular dermis, which fills most of
-          the section, is not outlined. Scale bar, 1 mm. Click the image to open it at full size.
-        </figcaption>
-      </figure>
-    </section>
-
-    <section class="card" aria-label="Structures and marker genes">
-      <h2>Structures and marker genes</h2>
-      <ul class="structures">
-        <li><span class="swatch" style="background:#E69F00"></span>Epidermis</li>
-        <li><span class="swatch" style="background:#1f5fa8"></span>Basal epidermis / dermo-epidermal junction</li>
-        <li><span class="swatch" style="background:#CC3399"></span>Perivascular immune cells</li>
-        <li><span class="swatch" style="background:#00A6D6"></span>Smooth muscle bundles</li>
-        <li><span class="swatch" style="background:#D55E00"></span>Blood vessels</li>
-        <li><span class="swatch" style="background:#117733"></span>Lymphatic vessels</li>
-      </ul>
-      <p class="desc">
-        The interactive viewer shows every cell and structure of this section, with the marker genes of each
-        structure. It is a single 14&nbsp;MB page and can take a few seconds to load. Structures are numbered in
-        the viewer; the names above are not shown there.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="viewer.html">Open the gene viewer</a>
-        <a class="btn btn-ghost" href="/gallery/index.html">Back to hub</a>
-      </div>
-    </section>
-
     <p class="note">
-      Data: 10x Genomics public Xenium dataset of human skin (Human Multi-Tissue and Cancer Panel), BioImage Archive
-      accession S-BIAD2146. H&amp;E preview registered to the Xenium coordinates by
+      Non-diseased human skin. Outlines are structures detected from the Xenium data (cell positions and RNA counts)
+      and named from their marker genes; the H&amp;E is shown only as an overlay and was not used for detection or naming.
+      The reticular dermis, which fills most of the section, is not outlined. Gene dots are single cells coloured by
+      raw transcript count. Scroll to zoom, drag to move. Data: 10x Genomics public Xenium dataset (Human Multi-Tissue
+      and Cancer Panel, 377 genes; BioImage Archive S-BIAD2146); H&amp;E registered by
       <a href="https://genomics.virus.kyoto-u.ac.jp/deepspacedb/" target="_blank" rel="noopener">DeepSpaceDB</a>.
-      Structure names are a research reading of marker genes and have not been confirmed as a diagnosis.
-      Educational resource only — not clinical advice.
+      Structure names are a research reading and not a diagnosis. Educational resource only — not clinical advice.
     </p>
   </main>
+
+  <script>
+  (async function () {
+    const $ = id => document.getElementById(id);
+    const cv = $("cv"), ctx = cv.getContext("2d"), stage = $("stage"), status = $("status");
+    const RAMP = ["#9ad9c0", "#41b6c4", "#1d78b4", "#253494", "#081d58"];   // low -> high, readable on dimmed H&E
+    $("ramp").style.background = "linear-gradient(90deg," + RAMP.join(",") + ")";
+    let meta, xy, expr, img, view, k = 1, ox = 0, oy = 0, cur = null, alphaTouched = false;
+    const geneAt = new Map();
+
+    try {
+      const [m, c, e] = await Promise.all([
+        fetch("data.json").then(r => r.json()),
+        fetch("cells.bin").then(r => r.arrayBuffer()),
+        fetch("expr.bin").then(r => r.arrayBuffer())]);
+      meta = m; xy = new Float32Array(c); expr = e;
+      img = new Image(); img.src = meta.he.file; await img.decode();
+    } catch (err) { status.textContent = "Could not load the data for this page."; return; }
+    status.textContent = "";
+    view = meta.view.slice();
+    { const m = 0.07 * (view[2] - view[0]); view[0] -= m; view[2] += m; }   // room for the longest label
+    meta.genes.forEach(g => geneAt.set(g[0].toUpperCase(), g));
+    $("genes").innerHTML = meta.genes.map(g => '<option value="' + g[0] + '">').join("");
+    for (const s of meta.structures) {
+      s.path = new Path2D();
+      for (const r of s.rings) { s.path.moveTo(r[0], r[1]); for (let i = 2; i < r.length; i += 2) s.path.lineTo(r[i], r[i + 1]); s.path.closePath(); }
+      for (const g of s.markers) {
+        const b = document.createElement("button");
+        b.className = "chip-g"; b.type = "button"; b.textContent = g; b.style.borderColor = s.color;
+        b.title = s.name.replace("\n", " "); b.onclick = () => setGene(g);
+        $("chips").appendChild(b);
+      }
+    }
+
+    function size() {
+      const w = stage.clientWidth, h = Math.max(320, Math.min(window.innerHeight - 150, w * (view[3] - view[1]) / (view[2] - view[0])));
+      const dpr = window.devicePixelRatio || 1;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + "px";
+      return [w, h, dpr];
+    }
+    function fit() {
+      const [w, h] = size();
+      k = Math.min(w / (view[2] - view[0]), h / (view[3] - view[1]));
+      ox = (w - k * (view[2] - view[0])) / 2 - k * view[0];
+      oy = (h - k * (view[3] - view[1])) / 2 - k * view[1];
+      draw();
+    }
+    function color(t) {
+      const p = Math.min(0.9999, Math.max(0, t)) * (RAMP.length - 1), i = Math.floor(p), f = p - i;
+      const a = RAMP[i], b = RAMP[i + 1], h = (s, o) => parseInt(s.substr(o, 2), 16);
+      return "rgb(" + [1, 3, 5].map(o => Math.round(h(a, o) + f * (h(b, o) - h(a, o)))).join(",") + ")";
+    }
+    function draw() {
+      const dpr = window.devicePixelRatio || 1, w = cv.width / dpr, h = cv.height / dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+      ctx.save(); ctx.translate(ox, oy); ctx.scale(k, k);
+      ctx.globalAlpha = $("alpha").value / 100; ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, meta.he.MinX, meta.he.MinY, meta.he.MaxX - meta.he.MinX, meta.he.MaxY - meta.he.MinY);
+      ctx.globalAlpha = 1;
+      if (cur) {                                   // cells with at least one transcript, low counts first
+        const r = Math.max(1.3 / k, 4.5);
+        for (let b = 0; b < cur.bins.length; b++) {
+          ctx.fillStyle = color(cur.bins.length === 1 ? 1 : b / (cur.bins.length - 1));
+          ctx.beginPath();
+          for (const i of cur.bins[b]) { const x = xy[2 * i], y = xy[2 * i + 1]; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832); }
+          ctx.fill();
+        }
+      }
+      if ($("outlines").checked) {
+        ctx.lineWidth = 1.4 / k; ctx.lineJoin = "round";
+        for (const s of meta.structures) { ctx.strokeStyle = s.color; ctx.stroke(s.path); }
+      }
+      ctx.restore();
+      if ($("outlines").checked) {                 // names with leader lines, at a fixed screen size
+        const fs = Math.max(11, Math.min(15, w / 75));
+        ctx.font = "700 " + fs + "px system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"; ctx.textBaseline = "middle";
+        for (const s of meta.structures) {
+          const tx = s.text[0] * k + ox, ty = s.text[1] * k + oy, ax = s.anchor[0] * k + ox, ay = s.anchor[1] * k + oy;
+          ctx.strokeStyle = s.color; ctx.lineWidth = 1.1;
+          ctx.beginPath(); ctx.moveTo(tx + (s.side === "L" ? 4 : -4), ty); ctx.lineTo(ax, ay); ctx.stroke();
+          ctx.fillStyle = s.color; ctx.beginPath(); ctx.arc(ax, ay, 3, 0, 6.2832); ctx.fill();
+          ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; ctx.stroke();
+          ctx.textAlign = s.side === "L" ? "right" : "left";
+          const lines = s.name.split("\n");
+          lines.forEach((t, i) => {
+            const y = ty + (i - (lines.length - 1) / 2) * fs * 1.15;
+            ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 3; ctx.strokeText(t, tx, y);
+            ctx.fillStyle = s.color; ctx.fillText(t, tx, y);
+          });
+        }
+      }
+      // scale bar: a round length close to 120 screen pixels
+      let um = 120 / k; const p = Math.pow(10, Math.floor(Math.log10(um)));
+      um = [1, 2, 5, 10].map(v => v * p).reduce((a, b) => Math.abs(b - um) < Math.abs(a - um) ? b : a);
+      const bx = 16, by = h - 18;
+      ctx.strokeStyle = "#000"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + um * k, by); ctx.stroke();
+      ctx.fillStyle = "#000"; ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.font = "12px system-ui, Arial, sans-serif";
+      ctx.fillText(um >= 1000 ? um / 1000 + " mm" : um + " µm", bx + um * k / 2, by - 5);
+    }
+    function setGene(name) {
+      const g = geneAt.get(String(name || "").trim().toUpperCase());
+      if (!g) {
+        cur = null; $("legend").style.display = "none";
+        status.textContent = name && name.trim() ? "“" + name.trim() + "” is not in this 377-gene panel." : "";
+        if (!alphaTouched) $("alpha").value = 100;
+        if (!name) $("gene").value = "";
+        return draw();
+      }
+      const [gene, off, n] = g, idx = new Uint32Array(expr.slice(off, off + 4 * n)), cnt = new Uint8Array(expr, off + 4 * n, n);
+      const sorted = Array.from(cnt).sort((a, b) => a - b), top = Math.max(1, sorted[Math.floor(0.99 * (n - 1))] || 1);
+      const bins = Array.from({ length: top }, () => []);
+      for (let i = 0; i < n; i++) bins[Math.min(top, cnt[i]) - 1].push(idx[i]);
+      cur = { gene, bins };
+      $("gene").value = gene; status.textContent = "";
+      $("lgTitle").textContent = gene + " — transcripts per cell (" + n.toLocaleString() + " of " + meta.n_cells.toLocaleString() + " cells)";
+      $("lgMax").textContent = top > 1 ? "≥ " + top : "1"; $("legend").style.display = "block";
+      if (!alphaTouched) $("alpha").value = 45;
+      draw();
+    }
+
+    $("gene").addEventListener("change", e => setGene(e.target.value));
+    $("gene").addEventListener("keydown", e => { if (e.key === "Enter") setGene(e.target.value); });
+    $("clear").onclick = () => setGene("");
+    $("alpha").oninput = () => { alphaTouched = true; draw(); };
+    $("outlines").onchange = draw;
+    $("fit").onclick = fit;
+    window.addEventListener("resize", fit);
+    cv.addEventListener("wheel", e => {
+      e.preventDefault();
+      const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, f = Math.exp(-e.deltaY * 0.0015);
+      const nk = Math.min(40, Math.max(0.02, k * f));
+      ox = mx - (mx - ox) * nk / k; oy = my - (my - oy) * nk / k; k = nk; draw();
+    }, { passive: false });
+    const pts = new Map(); let pinch = 0;
+    cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; });
+    cv.addEventListener("pointermove", e => {
+      if (!pts.has(e.pointerId)) return;
+      const p = pts.get(e.pointerId);
+      if (pts.size === 1) { ox += e.clientX - p[0]; oy += e.clientY - p[1]; }
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = cv.getBoundingClientRect();
+        const mx = (a[0] + b[0]) / 2 - r.left, my = (a[1] + b[1]) / 2 - r.top;
+        if (pinch) { const nk = Math.min(40, Math.max(0.02, k * d / pinch)); ox = mx - (mx - ox) * nk / k; oy = my - (my - oy) * nk / k; k = nk; }
+        pinch = d;
+      }
+      draw();
+    });
+    ["pointerup", "pointercancel"].forEach(t => cv.addEventListener(t, e => { pts.delete(e.pointerId); pinch = 0; }));
+    fit();
+  })();
+  </script>
 </body>
 </html>
