@@ -10,7 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Normal human skin: H&E with tissue structures detected from Xenium spatial RNA data. Pick a gene to plot its expression on the section."
+    content="Non-diseased human skin: H&amp;E with tissue structures detected from Xenium spatial RNA data. Pick a gene to plot its expression on the section."
   />
 
   <style>
@@ -38,7 +38,7 @@
     .stage { position: relative; background: #fff; border-radius: 12px; overflow: hidden; touch-action: none; }
     .stage canvas { display: block; width: 100%; cursor: grab; }
     .stage canvas:active { cursor: grabbing; }
-    .legend { position: absolute; right: 12px; top: 10px; padding: 8px 10px; border-radius: 8px; font-size: 12px;
+    .legend { margin: 0 12px 10px; width: max-content; max-width: calc(100% - 24px); padding: 8px 10px; border-radius: 8px; font-size: 12px;
       color: #222; background: rgba(255,255,255,0.9); border: 1px solid #ddd; display: none; }
     .legend b { display: block; margin-bottom: 4px; }
     .legend .ramp { width: 150px; height: 10px; border-radius: 3px; }
@@ -87,8 +87,8 @@
       Non-diseased human skin. Outlines are structures detected from the Xenium data (cell positions and RNA counts)
       and named from their marker genes; the H&amp;E is shown only as an overlay and was not used for detection or naming.
       The reticular dermis, which fills most of the section, is not outlined. Gene dots are single cells coloured by
-      raw transcript count. Scroll to zoom, drag to move. Data: 10x Genomics public Xenium dataset (Human Multi-Tissue
-      and Cancer Panel, 377 genes; BioImage Archive S-BIAD2146); H&amp;E registered by
+      raw transcript count. Scroll to zoom, drag to move. Data: 10x Genomics public Xenium dataset (Human Multi-Tissue and Cancer Panel, 377 genes;
+      BioImage Archive S-BIAD2146); H&amp;E registered by
       <a href="https://genomics.virus.kyoto-u.ac.jp/deepspacedb/" target="_blank" rel="noopener">DeepSpaceDB</a>.
       Structure names are a research reading and not a diagnosis. Educational resource only — not clinical advice.
     </p>
@@ -104,12 +104,11 @@
     const geneAt = new Map();
 
     try {
-      const [m, c, e] = await Promise.all([
+      const [m, c] = await Promise.all([
         fetch("data.json").then(r => r.json()),
-        fetch("cells.bin").then(r => r.arrayBuffer()),
-        fetch("expr.bin").then(r => r.arrayBuffer())]);
-      meta = m; xy = new Float32Array(c); expr = e;
-      img = new Image(); img.src = meta.he.file; await img.decode();
+        fetch("cells.bin").then(r => r.arrayBuffer())]);
+      meta = m; xy = new Float32Array(c);
+      img = new Image(); await new Promise((ok, bad) => { img.onload = ok; img.onerror = bad; img.src = meta.he.file; });
     } catch (err) { status.textContent = "Could not load the data for this page."; return; }
     status.textContent = "";
     view = meta.view.slice();
@@ -158,7 +157,8 @@
         for (let b = 0; b < cur.bins.length; b++) {
           ctx.fillStyle = color(cur.bins.length === 1 ? 1 : b / (cur.bins.length - 1));
           ctx.beginPath();
-          for (const i of cur.bins[b]) { const x = xy[2 * i], y = xy[2 * i + 1]; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832); }
+          if (r * k < 2) for (const i of cur.bins[b]) ctx.rect(xy[2 * i] - r, xy[2 * i + 1] - r, 2 * r, 2 * r);   // squares are faster when dots are tiny
+          else for (const i of cur.bins[b]) { const x = xy[2 * i], y = xy[2 * i + 1]; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832); }
           ctx.fill();
         }
       }
@@ -193,16 +193,33 @@
       ctx.fillStyle = "#000"; ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.font = "12px system-ui, Arial, sans-serif";
       ctx.fillText(um >= 1000 ? um / 1000 + " mm" : um + " µm", bx + um * k / 2, by - 5);
     }
-    function setGene(name) {
-      const g = geneAt.get(String(name || "").trim().toUpperCase());
+    const chunks = new Map(); let req = 0;
+    function chunk(i) {                            // expression is split into files that load when first needed
+      if (!chunks.has(i)) chunks.set(i, fetch("expr_" + String(i).padStart(3, "0") + ".bin").then(r => {
+        if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(e => { chunks.delete(i); throw e; }));
+      return chunks.get(i);
+    }
+    async function setGene(name) {
+      const g = geneAt.get(String(name || "").trim().toUpperCase()), mine = ++req;
       if (!g) {
         cur = null; $("legend").style.display = "none";
-        status.textContent = name && name.trim() ? "“" + name.trim() + "” is not in this 377-gene panel." : "";
+        status.textContent = name && name.trim() ? "“" + name.trim() + "” is not in this " + meta.genes.length.toLocaleString() + "-gene panel." : "";
         if (!alphaTouched) $("alpha").value = 100;
         if (!name) $("gene").value = "";
         return draw();
       }
-      const [gene, off, n] = g, idx = new Uint32Array(expr.slice(off, off + 4 * n)), cnt = new Uint8Array(expr, off + 4 * n, n);
+      const [gene, ci, off, nb, n] = g;
+      $("gene").value = gene; status.textContent = "Loading " + gene + "…";
+      let buf;
+      try { buf = await chunk(ci); } catch (e) { if (mine === req) status.textContent = "Could not load " + gene + "."; return; }
+      if (mine !== req) return;
+      // cell indices are stored as variable-length differences, followed by one count byte per cell
+      const d = new Uint8Array(buf, off, nb), cnt = new Uint8Array(buf, off + nb, n), idx = new Uint32Array(n);
+      for (let i = 0, p = 0, last = 0; i < n; i++) {
+        let v = 0, s = 0, b;
+        do { b = d[p++]; v |= (b & 127) << s; s += 7; } while (b & 128);
+        last += v; idx[i] = last;
+      }
       const sorted = Array.from(cnt).sort((a, b) => a - b), top = Math.max(1, sorted[Math.floor(0.99 * (n - 1))] || 1);
       const bins = Array.from({ length: top }, () => []);
       for (let i = 0; i < n; i++) bins[Math.min(top, cnt[i]) - 1].push(idx[i]);
