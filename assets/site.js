@@ -23,6 +23,8 @@
   // Primary nav: clinician-first + minimal.
   // Brand already links to Home, so we omit a separate "Home" item.
   const NAV_ITEMS = [
+    // Interactive H&E + structure + gene pages (gallery hub)
+    { href: "/gallery/", label: "Atlas" },
     { href: "/database.html", label: "Database" },
     { href: "/challenge.html", label: "Challenge" },
     { href: "/book/", label: "Book" },

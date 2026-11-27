@@ -76,7 +76,8 @@
             </ul>
 
             <div class="hero-actions" aria-label="Primary actions">
-              <a class="btn primary lg" href="database.html">Explore Database</a>
+              <a class="btn primary lg" href="#tissue-atlas">Open the Tissue Atlas</a>
+              <a class="btn lg" href="database.html">Explore Database</a>
               <a class="btn lg" href="challenge.html">Take the Challenge</a>
             </div>
 
@@ -132,6 +133,85 @@
 
   <main class="home-main">
     <div class="container">
+
+      <!-- Tissue Atlas: interactive H&E + structure + gene pages -->
+      <section class="section" id="tissue-atlas">
+        <div class="section-head">
+          <h2>Tissue Atlas</h2>
+          <p class="muted">
+            Real tissue sections with H&amp;E, named tissue structures and every gene of the panel. Open a section,
+            hover a structure to see its name, and pick a gene to plot it on the tissue.
+          </p>
+        </div>
+
+        <style>
+          .atlas-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+          .atlas-links a { display: inline-block; padding: 7px 12px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+            text-decoration: none; color: inherit; border: 1px solid rgba(231, 236, 245, 0.22); background: rgba(255, 255, 255, 0.04); }
+          .atlas-links a:hover { background: rgba(122, 167, 255, 0.18); border-color: rgba(122, 167, 255, 0.6); }
+        </style>
+
+        <div class="grid cols-2">
+          <div class="card feature-card">
+            <div class="badge accent">Breast · 16 sections</div>
+            <h3>Breast</h3>
+            <p class="muted">IDC, DCIS, ILC, normal breast, necrosis and stroma.</p>
+            <div class="atlas-links">
+              <a href="/gallery/human_breast/xenium_idc_dcis_rep1/">IDC and DCIS</a>
+              <a href="/gallery/human_breast/xenium_idc_addon/">IDC and DCIS (add-on)</a>
+              <a href="/gallery/human_breast/xenium_ilc/">ILC</a>
+              <a href="/gallery/human_breast/xenium_normal_s2_top/">Normal breast</a>
+              <a href="/gallery/human_breast/xenium_dcis_s2_bot/">DCIS with necrosis</a>
+              <a href="/gallery/human_breast/xenium_dcis_s1_top/">DCIS S1 top</a>
+              <a href="/gallery/human_breast/xenium_dcis_s1_mid/">DCIS S1 middle</a>
+              <a href="/gallery/human_breast/xenium_dcis_s1_bot/">DCIS S1 bottom</a>
+              <a href="/gallery/human_breast/xenium_dcis_s4_mid/">DCIS S4 middle</a>
+              <a href="/gallery/human_breast/xenium_dcis_rep2/">DCIS replicate 2</a>
+              <a href="/gallery/human_breast/xenium_dcis_sample2/">DCIS sample 2</a>
+              <a href="/gallery/human_breast/xenium_idc_dcis/">DCIS in IDC sample</a>
+              <a href="/gallery/human_breast/xenium_idc_s2_mid/">IDC S2 middle</a>
+              <a href="/gallery/human_breast/xenium_idc_s3_mid/">IDC S3 middle</a>
+              <a href="/gallery/human_breast/xenium_idc_s3_bot/">IDC S3 bottom</a>
+              <a href="/gallery/human_breast/xenium_idc_s4_bot/">IDC S4 bottom</a>
+            </div>
+          </div>
+
+          <div class="card feature-card">
+            <div class="badge accent">Skin · 4 sections</div>
+            <h3>Skin</h3>
+            <p class="muted">Normal skin and three melanomas.</p>
+            <div class="atlas-links">
+              <a href="/gallery/human_skin/normal_skin/">Normal skin</a>
+              <a href="/gallery/human_skin/melanoma_1/">Melanoma 1</a>
+              <a href="/gallery/human_skin/melanoma_2/">Melanoma 2</a>
+              <a href="/gallery/human_skin/dermal_melanoma/">Primary dermal melanoma</a>
+            </div>
+          </div>
+
+          <div class="card feature-card">
+            <div class="badge accent">Lung · 2 sections</div>
+            <h3>Lung</h3>
+            <p class="muted">Lung adenocarcinoma with normal lung, bronchial and vessel structures.</p>
+            <div class="atlas-links">
+              <a href="/gallery/human_lung/luad_xenium_5k/">Adenocarcinoma (5K panel)</a>
+              <a href="/gallery/human_lung/luad_xenium_addon/">Adenocarcinoma (480 genes)</a>
+            </div>
+          </div>
+
+          <div class="card feature-card">
+            <div class="badge accent">Prostate · 1 section</div>
+            <h3>Prostate</h3>
+            <p class="muted">Adenocarcinoma, benign glands, stroma and peripheral nerve.</p>
+            <div class="atlas-links">
+              <a href="/gallery/human_prostate/adenocarcinoma/">Prostate adenocarcinoma</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="muted" style="margin-top:14px;">
+          <a href="/gallery/">Browse all galleries →</a>
+        </p>
+      </section>
 
       <!-- The learning loop -->
       <section class="section">

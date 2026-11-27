@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script defer src="/assets/site.js"></script>
+  <link rel="icon" href="/favicon.ico" />
+
+  <title>Breast IDC (section S3 bottom) | RNA-Pathology</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Human breast cancer with invasive ductal carcinoma (IDC): H&amp;E with tissue structures detected from Xenium spatial RNA data. Pick a gene to plot its expression on the section."
+  />
+
+  <style>
+    /* Page-scoped styling only (won't affect global header/footer) */
+    .page-wrap { max-width: 1280px; margin: 0 auto; padding: 28px 16px 60px; }
+    .crumbs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; font-size: 0.95rem;
+      color: var(--muted, rgba(231, 236, 245, 0.72)); }
+    .crumbs a { color: var(--primary, #7aa7ff); text-decoration: none; font-weight: 700; }
+    .crumbs a:hover { text-decoration: underline; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 0 0 12px; }
+    .bar label { color: var(--muted, rgba(231, 236, 245, 0.72)); font-size: 0.9rem; font-weight: 700; }
+    .bar input[type="text"] { width: 150px; padding: 8px 10px; border-radius: 10px; font: inherit; font-weight: 700;
+      color: var(--text, #e7ecf5); background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border, rgba(231, 236, 245, 0.22)); }
+    .bar input[type="text"]:focus { outline: 2px solid var(--primary, #7aa7ff); outline-offset: 1px; }
+    .bar input[type="range"] { width: 110px; vertical-align: middle; }
+    .btn { padding: 8px 12px; border-radius: 10px; font: inherit; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+      color: var(--text, #e7ecf5); background: transparent; border: 1px solid var(--border, rgba(231, 236, 245, 0.22)); }
+    .btn:hover { filter: brightness(1.2); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+    .chips span { color: var(--muted, rgba(231, 236, 245, 0.72)); font-size: 0.85rem; }
+    .chip-g { padding: 4px 9px; border-radius: 999px; font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      color: var(--text, #e7ecf5); background: rgba(255,255,255,0.04); border: 1px solid; }
+    .chip-g:hover { background: rgba(255,255,255,0.12); }
+    .stage { position: relative; background: #fff; border-radius: 12px; overflow: hidden; touch-action: none; }
+    .stage canvas { display: block; width: 100%; cursor: grab; }
+    .stage canvas:active { cursor: grabbing; }
+    .legend { margin: 0 12px 10px; width: max-content; max-width: calc(100% - 24px); padding: 8px 10px; border-radius: 8px; font-size: 12px;
+      color: #222; background: rgba(255,255,255,0.9); border: 1px solid #ddd; display: none; }
+    .legend b { display: block; margin-bottom: 4px; }
+    .legend .ramp { width: 150px; height: 10px; border-radius: 3px; }
+    .legend .ticks { display: flex; justify-content: space-between; margin-top: 2px; }
+    .status { position: absolute; left: 12px; top: 10px; font-size: 12px; color: #555; }
+    .note { margin-top: 14px; color: var(--muted, rgba(231, 236, 245, 0.72)); font-size: 0.9rem; line-height: 1.6; }
+    .note a { color: var(--primary, #7aa7ff); }
+  </style>
+</head>
+
+<body>
+  <main class="page-wrap">
+    <div class="crumbs">
+      <a href="/database.html">← Database</a>
+      <span>•</span>
+      <a href="/gallery/index.html">All Galleries (Hub)</a>
+      <span>•</span>
+      <span>Human Breast</span>
+      <span>•</span>
+      <span>Breast IDC (section S3 bottom)</span>
+    </div>
+
+    <div class="bar">
+      <label for="gene">Gene to plot</label>
+      <input id="gene" type="text" list="genes" placeholder="e.g. MYH11" autocomplete="off" spellcheck="false" />
+      <datalist id="genes"></datalist>
+      <button class="btn" id="clear" type="button">Clear gene</button>
+      <label for="alpha">H&amp;E</label>
+      <input id="alpha" type="range" min="0" max="100" value="100" />
+      <label><input id="outlines" type="checkbox" checked /> Structures</label>
+      <button class="btn" id="fit" type="button">Reset view</button>
+    </div>
+    <div class="chips" id="chips"><span>Marker genes:</span></div>
+
+    <div class="stage" id="stage">
+      <canvas id="cv"></canvas>
+      <div class="status" id="status">Loading…</div>
+      <div class="legend" id="legend">
+        <b id="lgTitle"></b>
+        <div class="ramp" id="ramp"></div>
+        <div class="ticks"><span>1</span><span id="lgMax"></span></div>
+      </div>
+    </div>
+
+    <p class="note">
+      Human breast cancer with invasive ductal carcinoma (IDC). Outlines are structures detected from the Xenium data (cell positions and RNA counts)
+      and named by a pathologist; the H&amp;E is shown as an overlay and was not used for detection.
+      Marker-gene buttons are the genes most enriched in each structure. Gene dots are single cells coloured by raw
+      transcript count. Scroll to zoom, drag to move.
+      Data: <a href="https://www.10xgenomics.com/datasets" target="_blank" rel="noopener">10x Genomics public Xenium dataset</a>,
+      run “Human Breast Cancer 280g Biomarkers + HK Genes S3 Bot”, region “S3_Bot” (Xenium Human Breast Cancer HK Gene Panel (280g Custom), 280 genes);
+      H&amp;E placed with the alignment matrix supplied by 10x.
+      Structure names are a research reading and not a diagnosis. Educational resource only — not clinical advice.
+    </p>
+  </main>
+
+  <script>
+  (async function () {
+    const $ = id => document.getElementById(id);
+    const cv = $("cv"), ctx = cv.getContext("2d"), stage = $("stage"), status = $("status");
+    const RAMP = ["#9ad9c0", "#41b6c4", "#1d78b4", "#253494", "#081d58"];   // low -> high, readable on dimmed H&E
+    $("ramp").style.background = "linear-gradient(90deg," + RAMP.join(",") + ")";
+    let meta, xy, expr, img, view, k = 1, ox = 0, oy = 0, cur = null, alphaTouched = false, hover = null, mouse = null, queued = false;
+    const geneAt = new Map();
+
+    try {
+      const [m, c] = await Promise.all([
+        fetch("data.json").then(r => r.json()),
+        fetch("cells.bin").then(r => r.arrayBuffer())]);
+      meta = m; xy = new Float32Array(c);
+      img = new Image(); await new Promise((ok, bad) => { img.onload = ok; img.onerror = bad; img.src = meta.he.file; });
+    } catch (err) { status.textContent = "Could not load the data for this page."; return; }
+    status.textContent = "";
+    view = meta.view.slice();
+    { const m = 0.07 * (view[2] - view[0]); view[0] -= m; view[2] += m; }   // room for the longest label
+    meta.genes.forEach(g => geneAt.set(g[0].toUpperCase(), g));
+    $("genes").innerHTML = meta.genes.map(g => '<option value="' + g[0] + '">').join("");
+    for (const s of meta.structures) {
+      s.path = new Path2D();
+      for (const r of s.rings) { s.path.moveTo(r[0], r[1]); for (let i = 2; i < r.length; i += 2) s.path.lineTo(r[i], r[i + 1]);
+        if (Math.abs(r[0] - r[r.length - 2]) + Math.abs(r[1] - r[r.length - 1]) < 2) s.path.closePath(); }   // outlines cut by the tissue edge stay open
+      for (const g of s.markers) {
+        const b = document.createElement("button");
+        b.className = "chip-g"; b.type = "button"; b.textContent = g; b.style.borderColor = s.color;
+        b.title = s.name.replace("\n", " "); b.onclick = () => setGene(g);
+        $("chips").appendChild(b);
+      }
+    }
+
+    function size() {
+      const w = stage.clientWidth, h = Math.max(320, Math.min(window.innerHeight - 150, w * (view[3] - view[1]) / (view[2] - view[0])));
+      const dpr = window.devicePixelRatio || 1;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + "px";
+      return [w, h, dpr];
+    }
+    function fit() {
+      const [w, h] = size();
+      k = Math.min(w / (view[2] - view[0]), h / (view[3] - view[1]));
+      ox = (w - k * (view[2] - view[0])) / 2 - k * view[0];
+      oy = (h - k * (view[3] - view[1])) / 2 - k * view[1];
+      draw();
+    }
+    function color(t) {
+      const p = Math.min(0.9999, Math.max(0, t)) * (RAMP.length - 1), i = Math.floor(p), f = p - i;
+      const a = RAMP[i], b = RAMP[i + 1], h = (s, o) => parseInt(s.substr(o, 2), 16);
+      return "rgb(" + [1, 3, 5].map(o => Math.round(h(a, o) + f * (h(b, o) - h(a, o)))).join(",") + ")";
+    }
+    function draw() {
+      const dpr = window.devicePixelRatio || 1, w = cv.width / dpr, h = cv.height / dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+      ctx.save(); ctx.translate(ox, oy); ctx.scale(k, k);
+      ctx.globalAlpha = $("alpha").value / 100; ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, meta.he.MinX, meta.he.MinY, meta.he.MaxX - meta.he.MinX, meta.he.MaxY - meta.he.MinY);
+      ctx.globalAlpha = 1;
+      if (cur) {                                   // cells with at least one transcript, low counts first
+        const r = Math.max(1.3 / k, 4.5);
+        for (let b = 0; b < cur.bins.length; b++) {
+          ctx.fillStyle = color(cur.bins.length === 1 ? 1 : b / (cur.bins.length - 1));
+          ctx.beginPath();
+          if (r * k < 2) for (const i of cur.bins[b]) ctx.rect(xy[2 * i] - r, xy[2 * i + 1] - r, 2 * r, 2 * r);   // squares are faster when dots are tiny
+          else for (const i of cur.bins[b]) { const x = xy[2 * i], y = xy[2 * i + 1]; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832); }
+          ctx.fill();
+        }
+      }
+      if ($("outlines").checked) {                 // the structure under the pointer is emphasised, the others fade
+        ctx.lineJoin = "round";
+        for (const s of meta.structures) {
+          ctx.globalAlpha = hover && s !== hover ? 0.15 : 1;
+          ctx.lineWidth = (s === hover ? 2.6 : 1.4) / k; ctx.strokeStyle = s.color; ctx.stroke(s.path);
+          if (s === hover) { ctx.globalAlpha = 0.22; ctx.fillStyle = s.color; ctx.fill(s.path, "evenodd"); }
+        }
+        ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+      if ($("outlines").checked) {                 // names with leader lines, at a fixed screen size
+        const fs = Math.max(11, Math.min(15, w / 75));
+        ctx.font = "700 " + fs + "px system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"; ctx.textBaseline = "middle";
+        for (const s of meta.structures) {
+          if (hover && s !== hover) continue;
+          const tx = s.text[0] * k + ox, ty = s.text[1] * k + oy, ax = s.anchor[0] * k + ox, ay = s.anchor[1] * k + oy;
+          ctx.strokeStyle = s.color; ctx.lineWidth = 1.1;
+          ctx.beginPath(); ctx.moveTo(tx + (s.side === "L" ? 4 : -4), ty); ctx.lineTo(ax, ay); ctx.stroke();
+          ctx.fillStyle = s.color; ctx.beginPath(); ctx.arc(ax, ay, 3, 0, 6.2832); ctx.fill();
+          ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; ctx.stroke();
+          ctx.textAlign = s.side === "L" ? "right" : "left";
+          const lines = s.name.split("\n");
+          lines.forEach((t, i) => {
+            const y = ty + (i - (lines.length - 1) / 2) * fs * 1.15;
+            ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 3; ctx.strokeText(t, tx, y);
+            ctx.fillStyle = s.color; ctx.fillText(t, tx, y);
+          });
+        }
+        if (hover && mouse) {                      // name next to the pointer
+          const t = hover.name.replace("\n", " "), tw = ctx.measureText(t).width, bw = tw + 16, bh = fs + 12;
+          const bx = Math.min(w - bw - 4, Math.max(4, mouse[0] + 14)), by = Math.min(h - bh - 4, Math.max(4, mouse[1] + 16));
+          ctx.fillStyle = "rgba(255,255,255,0.95)"; ctx.strokeStyle = hover.color; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = hover.color; ctx.textAlign = "left"; ctx.fillText(t, bx + 8, by + bh / 2);
+        }
+      }
+      // scale bar: a round length close to 120 screen pixels
+      let um = 120 / k; const p = Math.pow(10, Math.floor(Math.log10(um)));
+      um = [1, 2, 5, 10].map(v => v * p).reduce((a, b) => Math.abs(b - um) < Math.abs(a - um) ? b : a);
+      const bx = 16, by = h - 18;
+      ctx.strokeStyle = "#000"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + um * k, by); ctx.stroke();
+      ctx.fillStyle = "#000"; ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.font = "12px system-ui, Arial, sans-serif";
+      ctx.fillText(um >= 1000 ? um / 1000 + " mm" : um + " µm", bx + um * k / 2, by - 5);
+    }
+    const chunks = new Map(); let req = 0;
+    function chunk(i) {                            // expression is split into files that load when first needed
+      if (!chunks.has(i)) chunks.set(i, fetch("expr_" + String(i).padStart(3, "0") + ".bin").then(r => {
+        if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => !meta.gz ? b :   // large panels ship gzip-compressed chunks
+          new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()).catch(e => { chunks.delete(i); throw e; }));
+      return chunks.get(i);
+    }
+    async function setGene(name) {
+      const g = geneAt.get(String(name || "").trim().toUpperCase()), mine = ++req;
+      if (!g) {
+        cur = null; $("legend").style.display = "none";
+        status.textContent = name && name.trim() ? "“" + name.trim() + "” is not in this " + meta.genes.length.toLocaleString() + "-gene panel." : "";
+        if (!alphaTouched) $("alpha").value = 100;
+        if (!name) $("gene").value = "";
+        return draw();
+      }
+      const [gene, ci, off, nb, n] = g;
+      $("gene").value = gene; status.textContent = "Loading " + gene + "…";
+      let buf;
+      try { buf = await chunk(ci); } catch (e) { if (mine === req) status.textContent = "Could not load " + gene + "."; return; }
+      if (mine !== req) return;
+      // cell indices are stored as variable-length differences, followed by one count byte per cell
+      const d = new Uint8Array(buf, off, nb), cnt = new Uint8Array(buf, off + nb, n), idx = new Uint32Array(n);
+      for (let i = 0, p = 0, last = 0; i < n; i++) {
+        let v = 0, s = 0, b;
+        do { b = d[p++]; v |= (b & 127) << s; s += 7; } while (b & 128);
+        last += v; idx[i] = last;
+      }
+      const sorted = Array.from(cnt).sort((a, b) => a - b), top = Math.max(1, sorted[Math.floor(0.99 * (n - 1))] || 1);
+      const bins = Array.from({ length: top }, () => []);
+      for (let i = 0; i < n; i++) bins[Math.min(top, cnt[i]) - 1].push(idx[i]);
+      cur = { gene, bins };
+      $("gene").value = gene; status.textContent = "";
+      $("lgTitle").textContent = gene + " — transcripts per cell (" + n.toLocaleString() + " of " + meta.n_cells.toLocaleString() + " cells)";
+      $("lgMax").textContent = top > 1 ? "≥ " + top : "1"; $("legend").style.display = "block";
+      if (!alphaTouched) $("alpha").value = 45;
+      draw();
+    }
+
+    $("gene").addEventListener("change", e => setGene(e.target.value));
+    $("gene").addEventListener("keydown", e => { if (e.key === "Enter") setGene(e.target.value); });
+    $("clear").onclick = () => setGene("");
+    $("alpha").oninput = () => { alphaTouched = true; draw(); };
+    $("outlines").onchange = draw;
+    $("fit").onclick = fit;
+    window.addEventListener("resize", fit);
+    cv.addEventListener("wheel", e => {
+      e.preventDefault();
+      const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, f = Math.exp(-e.deltaY * 0.0015);
+      const nk = Math.min(40, Math.max(0.02, k * f));
+      ox = mx - (mx - ox) * nk / k; oy = my - (my - oy) * nk / k; k = nk; draw();
+    }, { passive: false });
+    const pts = new Map(); let pinch = 0;
+    cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; });
+    cv.addEventListener("pointermove", e => {
+      if (!pts.has(e.pointerId)) return;
+      const p = pts.get(e.pointerId);
+      if (pts.size === 1) { ox += e.clientX - p[0]; oy += e.clientY - p[1]; }
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = cv.getBoundingClientRect();
+        const mx = (a[0] + b[0]) / 2 - r.left, my = (a[1] + b[1]) / 2 - r.top;
+        if (pinch) { const nk = Math.min(40, Math.max(0.02, k * d / pinch)); ox = mx - (mx - ox) * nk / k; oy = my - (my - oy) * nk / k; k = nk; }
+        pinch = d;
+      }
+      draw();
+    });
+    ["pointerup", "pointercancel"].forEach(t => cv.addEventListener(t, e => { pts.delete(e.pointerId); pinch = 0; }));
+    function pick(e) {                             // which structure is under the pointer?
+      let hit = null;
+      if (e && !pts.size && e.pointerType !== "touch" && $("outlines").checked) {
+        const r = cv.getBoundingClientRect();
+        mouse = [e.clientX - r.left, e.clientY - r.top];
+        const x = (mouse[0] - ox) / k, y = (mouse[1] - oy) / k;
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+        for (const s of meta.structures) if (ctx.isPointInPath(s.path, x, y, "evenodd")) { hit = s; break; }
+        ctx.restore();
+      }
+      if (!hit && !hover) return;
+      hover = hit;
+      if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); }
+    }
+    cv.addEventListener("pointermove", pick);
+    cv.addEventListener("pointerleave", () => pick(null));
+    cv.addEventListener("pointerdown", () => pick(null));
+    fit();
+  })();
+  </script>
+</body>
+</html>
