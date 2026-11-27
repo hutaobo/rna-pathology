@@ -101,7 +101,7 @@
     const cv = $("cv"), ctx = cv.getContext("2d"), stage = $("stage"), status = $("status");
     const RAMP = ["#9ad9c0", "#41b6c4", "#1d78b4", "#253494", "#081d58"];   // low -> high, readable on dimmed H&E
     $("ramp").style.background = "linear-gradient(90deg," + RAMP.join(",") + ")";
-    let meta, xy, expr, img, view, k = 1, ox = 0, oy = 0, cur = null, alphaTouched = false;
+    let meta, xy, expr, img, view, k = 1, ox = 0, oy = 0, cur = null, alphaTouched = false, hover = null, mouse = null, queued = false;
     const geneAt = new Map();
 
     try {
@@ -163,15 +163,21 @@
           ctx.fill();
         }
       }
-      if ($("outlines").checked) {
-        ctx.lineWidth = 1.4 / k; ctx.lineJoin = "round";
-        for (const s of meta.structures) { ctx.strokeStyle = s.color; ctx.stroke(s.path); }
+      if ($("outlines").checked) {                 // the structure under the pointer is emphasised, the others fade
+        ctx.lineJoin = "round";
+        for (const s of meta.structures) {
+          ctx.globalAlpha = hover && s !== hover ? 0.15 : 1;
+          ctx.lineWidth = (s === hover ? 2.6 : 1.4) / k; ctx.strokeStyle = s.color; ctx.stroke(s.path);
+          if (s === hover) { ctx.globalAlpha = 0.22; ctx.fillStyle = s.color; ctx.fill(s.path, "evenodd"); }
+        }
+        ctx.globalAlpha = 1;
       }
       ctx.restore();
       if ($("outlines").checked) {                 // names with leader lines, at a fixed screen size
         const fs = Math.max(11, Math.min(15, w / 75));
         ctx.font = "700 " + fs + "px system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"; ctx.textBaseline = "middle";
         for (const s of meta.structures) {
+          if (hover && s !== hover) continue;
           const tx = s.text[0] * k + ox, ty = s.text[1] * k + oy, ax = s.anchor[0] * k + ox, ay = s.anchor[1] * k + oy;
           ctx.strokeStyle = s.color; ctx.lineWidth = 1.1;
           ctx.beginPath(); ctx.moveTo(tx + (s.side === "L" ? 4 : -4), ty); ctx.lineTo(ax, ay); ctx.stroke();
@@ -184,6 +190,13 @@
             ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 3; ctx.strokeText(t, tx, y);
             ctx.fillStyle = s.color; ctx.fillText(t, tx, y);
           });
+        }
+        if (hover && mouse) {                      // name next to the pointer
+          const t = hover.name.replace("\n", " "), tw = ctx.measureText(t).width, bw = tw + 16, bh = fs + 12;
+          const bx = Math.min(w - bw - 4, Math.max(4, mouse[0] + 14)), by = Math.min(h - bh - 4, Math.max(4, mouse[1] + 16));
+          ctx.fillStyle = "rgba(255,255,255,0.95)"; ctx.strokeStyle = hover.color; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = hover.color; ctx.textAlign = "left"; ctx.fillText(t, bx + 8, by + bh / 2);
         }
       }
       // scale bar: a round length close to 120 screen pixels
@@ -261,6 +274,23 @@
       draw();
     });
     ["pointerup", "pointercancel"].forEach(t => cv.addEventListener(t, e => { pts.delete(e.pointerId); pinch = 0; }));
+    function pick(e) {                             // which structure is under the pointer?
+      let hit = null;
+      if (e && !pts.size && e.pointerType !== "touch" && $("outlines").checked) {
+        const r = cv.getBoundingClientRect();
+        mouse = [e.clientX - r.left, e.clientY - r.top];
+        const x = (mouse[0] - ox) / k, y = (mouse[1] - oy) / k;
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+        for (const s of meta.structures) if (ctx.isPointInPath(s.path, x, y, "evenodd")) { hit = s; break; }
+        ctx.restore();
+      }
+      if (!hit && !hover) return;
+      hover = hit;
+      if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); }
+    }
+    cv.addEventListener("pointermove", pick);
+    cv.addEventListener("pointerleave", () => pick(null));
+    cv.addEventListener("pointerdown", () => pick(null));
     fit();
   })();
   </script>
