@@ -11,6 +11,7 @@ Keep entries short and practical.
   `/gallery/human_colorectal/atera_wta_crc/` (new Human Colorectal section in the hub).
   Colorectal structures were named by a pathologist; hippocampus names are candidate annotations, not yet reviewed.
   The gene picker offers a marker-ranked subset of the 18,049-gene panel.
+- Gallery: added `/gallery/human_breast/atera_wta_breast_cancer/` (Atera v1 whole transcriptome, fresh frozen; structures named by a pathologist).
 
 ## 2026-04-08
 - Added `/book/` as a live preview page for the future online RNA Pathology book.
