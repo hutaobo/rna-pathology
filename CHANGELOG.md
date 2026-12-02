@@ -5,6 +5,13 @@ Keep entries short and practical.
 
 ---
 
+## 2026-12-02
+- Gallery: added two pages from Atera v1 whole-transcriptome data (fresh frozen), in the same format as the other
+  structure pages (H&E + structure outlines + gene picker): `/gallery/human_brain/atera_wta_hippocampus/` and
+  `/gallery/human_colorectal/atera_wta_crc/` (new Human Colorectal section in the hub).
+  Colorectal structures were named by a pathologist; hippocampus names are candidate annotations, not yet reviewed.
+  The gene picker offers a marker-ranked subset of the 18,049-gene panel.
+
 ## 2026-04-08
 - Added `/book/` as a live preview page for the future online RNA Pathology book.
 - Linked the new Book page from the global navigation, footer, and homepage.
