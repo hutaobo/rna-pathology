@@ -5,6 +5,11 @@ Keep entries short and practical.
 
 ---
 
+## 2026-12-03
+- Gallery: added `/gallery/mouse_embryo/e15_5_merfish/` (mouse E15.5 embryo, MERFISH, GEO GSM7890130; new Mouse Embryo section in the hub):
+  15 HistoSeg structures with a spatial heatmap for each of the 296 panel genes. Structure names are candidate annotations
+  from marker genes and shape, not yet reviewed. Single self-contained page.
+
 ## 2026-12-02
 - Gallery: added two pages from Atera v1 whole-transcriptome data (fresh frozen), in the same format as the other
   structure pages (H&E + structure outlines + gene picker): `/gallery/human_brain/atera_wta_hippocampus/` and
