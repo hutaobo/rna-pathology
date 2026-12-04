@@ -5,6 +5,11 @@ Keep entries short and practical.
 
 ---
 
+## 2026-12-04
+- Gallery hub (`/gallery/`) reorganised: the 34 pages with structure outlines come first, grouped by organ, under a
+  body-map index (human figures and a mouse, with page counts per organ that link to each group). The three older
+  H&E preview galleries without outlines moved to a collapsed block at the end. The "coming soon" card was removed.
+
 ## 2026-12-03
 - Gallery: added `/gallery/mouse_embryo/e15_5_merfish/` (mouse E15.5 embryo, MERFISH, GEO GSM7890130; new Mouse Embryo section in the hub):
   15 HistoSeg structures with a spatial heatmap for each of the 296 panel genes. Structure names are candidate annotations

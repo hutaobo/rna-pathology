@@ -199,6 +199,24 @@
       line-height: 1.7;
       max-width: 96ch;
     }
+
+    /* ---- hub layout (2026-12): galleries with structure outlines first ---- */
+    .lead { margin: 4px 0 6px; font-size: 1.45rem; color: var(--text, #e7ecf5); letter-spacing: -0.01em; }
+    .bm-wrap { background: #F6F7F9; border-radius: 16px; padding: 10px 8px; margin: 14px 0 6px; border: 1px solid rgba(231,236,245,.18); }
+    .bodymap { display: block; width: 100%; height: auto; font-family: inherit; }
+    .bodymap .bm-t { font-size: 22px; font-weight: 800; fill: #141A24; }
+    .bodymap .bm-n { font-weight: 800; fill: #141A24; }
+    .bodymap .bm-s { font-size: 14px; fill: #55607A; font-weight: 500; }
+    .bodymap a.bm-l { cursor: pointer; text-decoration: none; }
+    .bodymap a.bm-l:hover .bm-t, .bodymap a.bm-l:focus .bm-t { text-decoration: underline; }
+    .bm-note { color: var(--muted, rgba(231,236,245,.72)); font-size: .9rem; margin: 6px 2px 0; }
+    .sec-n { font-size: .95rem; font-weight: 700; color: var(--muted, rgba(231,236,245,.72)); margin-left: 8px; }
+    @media (min-width: 1150px) { .grid.g3 .card { grid-column: span 4; } }
+    details.legacy { margin-top: 44px; padding: 12px 16px; border: 1px dashed var(--border, rgba(231,236,245,.2)); border-radius: 14px; opacity: .82; }
+    details.legacy > summary { cursor: pointer; font-weight: 700; color: var(--muted, rgba(231,236,245,.72)); font-size: 1rem; }
+    details.legacy[open] { opacity: 1; }
+    details.legacy .card { box-shadow: none; padding: 14px 16px 12px; }
+    details.legacy .card h3 { font-size: 1.02rem; }
   </style>
 </head>
 
@@ -212,57 +230,94 @@
 
     <h1 class="title">All Galleries (Hub)</h1>
     <p class="subtitle">
-      This page lists all galleries grouped by category. (Category hub buttons are intentionally removed here to keep this page clean.)
+      Tissue sections with annotated structures: every page shows the structure outlines on the section, a name for each structure and a gene picker. Choose an organ below.
     </p>
 
+    <h2 class="lead">Sections with annotated structures <span class="sec-n">34 pages</span></h2>
+    <div class="bm-wrap"><svg class="bodymap" viewBox="-150 0 1305 560" role="img" aria-label="Index of galleries with annotated structures, by organ"><g fill="#DCE0E6" stroke="#DCE0E6" stroke-linecap="round"><ellipse cx="330" cy="62" rx="33" ry="39"/><rect x="317" y="92" width="26" height="30" rx="8"/><path d="M258,150 Q258,118 292,116 L368,116 Q402,118 402,150 L386,290 Q392,320 390,350 L270,350 Q268,320 274,290 Z"/><line x1="256" y1="150" x2="232" y2="330" stroke-width="30"/><line x1="404" y1="150" x2="428" y2="330" stroke-width="30"/><line x1="300" y1="350" x2="294" y2="540" stroke-width="44"/><line x1="360" y1="350" x2="366" y2="540" stroke-width="44"/></g><g fill="#7B5CC4"><ellipse cx="330" cy="52" rx="25" ry="19"/></g><path d="M316,48 q7,-9 14,0 q7,9 14,0 M318,60 q6,-7 12,0 q6,7 12,0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><g fill="#D9702E" fill-opacity=".9"><path d="M322,150 q-30,6 -36,62 q16,12 36,2 Z"/><path d="M338,150 q30,6 36,62 q-16,12 -36,2 Z"/></g><path d="M296,312 V262 Q296,250 308,250 H352 Q364,250 364,262 V300 Q364,316 344,316 H332 V332" fill="none" stroke="#B8901A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="330" cy="344" r="9" fill="#1F8F82"/><g fill="#DCE0E6" stroke="#DCE0E6" stroke-linecap="round"><ellipse cx="720" cy="62" rx="33" ry="39"/><rect x="707" y="92" width="26" height="30" rx="8"/><path d="M648,150 Q648,118 682,116 L758,116 Q792,118 792,150 L776,290 Q782,320 780,350 L660,350 Q658,320 664,290 Z"/><line x1="646" y1="150" x2="622" y2="330" stroke-width="30"/><line x1="794" y1="150" x2="818" y2="330" stroke-width="30"/><line x1="690" y1="350" x2="684" y2="540" stroke-width="44"/><line x1="750" y1="350" x2="756" y2="540" stroke-width="44"/></g><g fill="#CF4F95" fill-opacity=".9"><circle cx="694" cy="182" r="18"/><circle cx="746" cy="182" r="18"/></g><line x1="802" y1="208" x2="809" y2="262" stroke="#4E9440" stroke-width="9" stroke-linecap="round"/><rect x="862" y="330" width="276" height="216" rx="14" fill="#fff" stroke="#D5DAE1"/><text x="878" y="356" class="bm-s">Mouse</text><g fill="#DCE0E6"><path d="M1017,458 q60,-10 96,-40" fill="none" stroke="#DCE0E6" stroke-width="7" stroke-linecap="round"/><ellipse cx="965" cy="452" rx="62" ry="36"/><path d="M919,430 q-30,-6 -52,22 q18,16 50,14 Z"/><circle cx="915" cy="422" r="13"/><rect x="933" y="478" width="12" height="20" rx="6"/><rect x="991" y="478" width="12" height="20" rx="6"/></g><circle cx="893" cy="450" r="2.6" fill="#5B6472"/><ellipse cx="977" cy="458" rx="15" ry="11" fill="#2F6DB5" fill-opacity=".9"/><polyline points="210,44 304,50" fill="none" stroke="#7B5CC4" stroke-width="1.6" stroke-linejoin="round"/><circle cx="304" cy="50" r="4.5" fill="#7B5CC4" stroke="#fff" stroke-width="1.5"/><a href="#human-brain" class="bm-l"><text x="200" y="50" text-anchor="end" class="bm-t">Brain<tspan class="bm-n" dx="12">n = 9</tspan></text><rect x="154" y="57" width="46" height="4" rx="2" fill="#7B5CC4"/><text x="200" y="80" text-anchor="end" class="bm-s">Tumours, metastases, normal cortex, hippocampus</text></a><polyline points="210,162 250,162 302,190" fill="none" stroke="#D9702E" stroke-width="1.6" stroke-linejoin="round"/><circle cx="302" cy="190" r="4.5" fill="#D9702E" stroke="#fff" stroke-width="1.5"/><a href="#human-lung" class="bm-l"><text x="200" y="168" text-anchor="end" class="bm-t">Lung<tspan class="bm-n" dx="12">n = 2</tspan></text><rect x="154" y="175" width="46" height="4" rx="2" fill="#D9702E"/><text x="200" y="198" text-anchor="end" class="bm-s">Adenocarcinoma and normal lung</text></a><polyline points="210,280 250,280 296,290" fill="none" stroke="#B8901A" stroke-width="1.6" stroke-linejoin="round"/><circle cx="296" cy="290" r="4.5" fill="#B8901A" stroke="#fff" stroke-width="1.5"/><a href="#human-colorectal" class="bm-l"><text x="200" y="286" text-anchor="end" class="bm-t">Colorectal<tspan class="bm-n" dx="12">n = 1</tspan></text><rect x="154" y="293" width="46" height="4" rx="2" fill="#B8901A"/><text x="200" y="316" text-anchor="end" class="bm-s">Colorectal cancer</text></a><polyline points="210,398 262,398 330,344" fill="none" stroke="#1F8F82" stroke-width="1.6" stroke-linejoin="round"/><circle cx="330" cy="344" r="4.5" fill="#1F8F82" stroke="#fff" stroke-width="1.5"/><a href="#human-prostate" class="bm-l"><text x="200" y="404" text-anchor="end" class="bm-t">Prostate<tspan class="bm-n" dx="12">n = 1</tspan></text><rect x="154" y="411" width="46" height="4" rx="2" fill="#1F8F82"/><text x="200" y="434" text-anchor="end" class="bm-s">Adenocarcinoma</text></a><polyline points="840,122 800,122 750,176" fill="none" stroke="#CF4F95" stroke-width="1.6" stroke-linejoin="round"/><circle cx="750" cy="176" r="4.5" fill="#CF4F95" stroke="#fff" stroke-width="1.5"/><a href="#human-breast" class="bm-l"><text x="850" y="128" text-anchor="start" class="bm-t">Breast<tspan class="bm-n" dx="12">n = 16</tspan></text><rect x="850" y="135" width="46" height="4" rx="2" fill="#CF4F95"/><text x="850" y="158" text-anchor="start" class="bm-s">DCIS, IDC, ILC and normal breast</text></a><polyline points="840,226 808,236" fill="none" stroke="#4E9440" stroke-width="1.6" stroke-linejoin="round"/><circle cx="808" cy="236" r="4.5" fill="#4E9440" stroke="#fff" stroke-width="1.5"/><a href="#human-skin" class="bm-l"><text x="850" y="232" text-anchor="start" class="bm-t">Skin<tspan class="bm-n" dx="12">n = 4</tspan></text><rect x="850" y="239" width="46" height="4" rx="2" fill="#4E9440"/><text x="850" y="262" text-anchor="start" class="bm-s">Normal skin and melanoma</text></a><polyline points="977,458 977,400 945,400" fill="none" stroke="#2F6DB5" stroke-width="1.6"/><circle cx="977" cy="458" r="4.5" fill="#2F6DB5" stroke="#fff" stroke-width="1.5"/><a href="#mouse-embryo" class="bm-l"><text x="878" y="388" class="bm-t" style="font-size:19px">Embryo<tspan class="bm-n" dx="10">n = 1</tspan></text><rect x="878" y="395" width="46" height="4" rx="2" fill="#2F6DB5"/><text x="878" y="532" class="bm-s">E15.5 whole-embryo section</text></a></svg></div>
+    <p class="bm-note">n = number of gallery pages (tissue sections), not patients. Organ drawings are symbolic and do not show the sampled site.</p>
+
     <ul class="jump" aria-label="Jump links">
-      <li><a class="chip" href="#human-lung">Human Lung</a></li>
-      <li><a class="chip" href="#human-skin">Human Skin</a></li>
-      <li><a class="chip" href="#human-brain">Human Brain</a></li>
-      <li><a class="chip" href="#human-colorectal">Human Colorectal</a></li>
-      <li><a class="chip" href="#human-prostate">Human Prostate</a></li>
-      <li><a class="chip" href="#human-breast">Human Breast</a></li>
-      <li><a class="chip" href="/database.html">Database Overview</a></li>
+      <li><a class="chip" href="#human-brain">Human Brain · 9</a></li>
+      <li><a class="chip" href="#human-lung">Human Lung · 2</a></li>
+      <li><a class="chip" href="#human-breast">Human Breast · 16</a></li>
+      <li><a class="chip" href="#human-colorectal">Human Colorectal · 1</a></li>
+      <li><a class="chip" href="#human-prostate">Human Prostate · 1</a></li>
+      <li><a class="chip" href="#human-skin">Human Skin · 4</a></li>
+      <li><a class="chip" href="#mouse-embryo">Mouse Embryo · 1</a></li>
     </ul>
 
-    <!-- =========================
-         Human Lung
-         ========================= -->
+    <section id="human-brain" class="section">
+      <h2>Human Brain <span class="sec-n">9 pages</span></h2>
+      <p>
+        Brain tumours, brain metastases and tumour-adjacent normal brain (GEO GSE349917).
+      </p>
+
+      <div class="grid g3" aria-label="Human Brain galleries">
+        <article class="card">
+          <h3>Brain: Tumour-adjacent Normal</h3>
+          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
+          <p class="desc">Cortical layers, white matter, meninges and vessels on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_normal_brain/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Glioblastoma (IDH wild-type)</h3>
+          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
+          <p class="desc">Cellular tumour, hypoxic zones, infiltrating edge and vessels on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_gbm/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Astrocytoma Grade 3 (IDH-mutant)</h3>
+          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
+          <p class="desc">Diffuse astrocytoma, vessels, reactive astrocytes and residual neurons on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_astrocytoma_g3/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Brain Metastasis: Lung</h3>
+          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
+          <p class="desc">Metastatic carcinoma, macrophage areas, reactive brain and vessels on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_met_lung/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Brain Metastasis: Breast</h3>
+          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
+          <p class="desc">Metastatic carcinoma, necrosis, hypoxic tumour, immune stroma and adjacent brain on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_met_breast/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Brain Metastasis: Thyroid</h3>
+          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
+          <p class="desc">Papillary carcinoma, fibrovascular cores and fibrous stroma on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_met_thyroid/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Brain Metastasis: Melanoma</h3>
+          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
+          <p class="desc">Metastatic melanoma with stroma, vessels and reactive brain on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_met_melanoma/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Brain Metastasis: Kidney</h3>
+          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
+          <p class="desc">Metastatic renal cell carcinoma on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_met_kidney/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Hippocampus (Atera whole transcriptome)</h3>
+          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
+          <p class="desc">Non-diseased hippocampus (fresh frozen): neuronal layers, white-matter-like, glial and vascular regions on H&amp;E with a gene picker (Atera whole transcriptome).</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/atera_wta_hippocampus/">Open gallery</a></div>
+        </article>
+      </div>
+    </section>
+
     <section id="human-lung" class="section">
-      <h2>Human Lung</h2>
+      <h2>Human Lung <span class="sec-n">2 pages</span></h2>
       <p>
         Lung-related galleries.
       </p>
 
-      <div class="grid" aria-label="Human Lung galleries">
-        <article class="card">
-          <h3>Normal Lung</h3>
-          <div class="meta">
-            <span class="pill">Organ: Lung</span>
-            <span class="pill">Status: Available</span>
-          </div>
-          <p class="desc">
-            Reference gallery for normal lung tissue (baseline morphology & spatial patterns).
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="/gallery/human_lung/normal_lung/">Open gallery</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>Lung Adenocarcinoma Spectrum</h3>
-          <div class="meta">
-            <span class="pill">Organ: Lung</span>
-            <span class="pill">Status: Available</span>
-          </div>
-          <p class="desc">
-            A gallery spanning lung adenocarcinoma states/regions to support comparative learning and annotation.
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="/gallery/human_lung/luad_spectrum/">Open gallery</a>
-          </div>
-        </article>
-
+      <div class="grid g3" aria-label="Human Lung galleries">
         <article class="card">
           <h3>Lung Adenocarcinoma (5K panel)</h3>
           <div class="meta">
@@ -276,7 +331,6 @@
             <a class="btn btn-primary" href="/gallery/human_lung/luad_xenium_5k/">Open gallery</a>
           </div>
         </article>
-
         <article class="card">
           <h3>Lung Adenocarcinoma (480-gene panel)</h3>
           <div class="meta">
@@ -293,159 +347,119 @@
       </div>
     </section>
 
-    <!-- =========================
-         Human Skin
-         ========================= -->
-    <section id="human-skin" class="section">
-      <h2>Human Skin</h2>
+    <section id="human-breast" class="section">
+      <h2>Human Breast <span class="sec-n">16 pages</span></h2>
       <p>
-        Skin-related galleries.
+        Breast-related galleries.
       </p>
 
-      <div class="grid" aria-label="Human Skin galleries">
+      <div class="grid g3" aria-label="Human Breast galleries">
         <article class="card">
-          <h3>Normal Skin</h3>
-          <div class="meta">
-            <span class="pill">Organ: Skin</span>
-            <span class="pill">Status: Available</span>
-          </div>
-          <p class="desc">
-            Structures detected from Xenium spatial RNA data, overlaid on H&amp;E. Pick any gene of the panel to plot its expression.
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="/gallery/human_skin/normal_skin/">Open gallery</a>
-          </div>
+          <h3>Breast Cancer: IDC and DCIS</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">IDC, DCIS, myoepithelial layer, lymphoid infiltrate and stroma on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_dcis_rep1/">Open gallery</a></div>
         </article>
-
         <article class="card">
-          <h3>Melanoma 1</h3>
-          <div class="meta">
-            <span class="pill">Organ: Skin</span>
-            <span class="pill">Status: Available</span>
-          </div>
-          <p class="desc">
-            Melanoma nodule with its immune rim: structures on H&amp;E with a gene picker (Human Skin Panel with add-on, 382 genes).
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="/gallery/human_skin/melanoma_1/">Open gallery</a>
-          </div>
+          <h3>Breast DCIS with Necrosis (section S2 bottom)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">DCIS, comedo necrosis, lymphoid aggregates and stroma on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_dcis_s2_bot/">Open gallery</a></div>
         </article>
-
         <article class="card">
-          <h3>Melanoma 2</h3>
-          <div class="meta">
-            <span class="pill">Organ: Skin</span>
-            <span class="pill">Status: Available</span>
-          </div>
-          <p class="desc">
-            Melanoma with tumour nests and fibrovascular septa: structures on H&amp;E with a gene picker (Human Skin Panel, 282 genes).
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="/gallery/human_skin/melanoma_2/">Open gallery</a>
-          </div>
+          <h3>Breast DCIS (section S1 top)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">DCIS subtypes, normal ducts and lobules, and stroma on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_dcis_s1_top/">Open gallery</a></div>
         </article>
-
         <article class="card">
-          <h3>Primary Dermal Melanoma</h3>
-          <div class="meta">
-            <span class="pill">Organ: Skin</span>
-            <span class="pill">Status: Available</span>
-          </div>
-          <p class="desc">
-            Dermal melanoma with inflamed stroma: structures on H&amp;E with a gene picker (5K Pan Tissue and Pathways Panel, 5,006 genes).
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="/gallery/human_skin/dermal_melanoma/">Open gallery</a>
-          </div>
+          <h3>Breast DCIS (section S1 bottom)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">DCIS subtypes, myoepithelial layer, immune-rich and fibrous stroma on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_dcis_s1_bot/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Breast IDC (section S3 bottom)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">IDC, tumour stroma, immune areas and adipose tissue on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_s3_bot/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Breast Cancer: IDC and DCIS (replicate 2)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">IDC, DCIS, myoepithelial layer, lymphoid areas, stroma and adipose tissue on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_dcis_rep2/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Normal Breast (section S2 top)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">Normal lobules (TDLU), normal large ducts and stroma on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_normal_s2_top/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Breast DCIS (section S1 middle)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">DCIS, myoepithelial layer, stroma and adipose tissue on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_dcis_s1_mid/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Breast DCIS (section S4 middle)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">DCIS subtypes, myoepithelial layer, intraductal macrophages and stroma on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_dcis_s4_mid/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Breast IDC (section S2 middle)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">IDC, lymphoid infiltrate, myoepithelial layer and stroma on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_s2_mid/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Breast IDC (section S3 middle)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">IDC subtypes, tumour stroma, vessels and T-cell infiltrate on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_s3_mid/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Breast IDC (section S4 bottom)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">IDC and tumour stroma on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_s4_bot/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Breast ILC</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">Invasive lobular carcinoma, reactive stroma, immune areas and breast stroma on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_ilc/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Breast IDC and DCIS (panel with add-on)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">IDC, DCIS, myoepithelial layer, lymphoid infiltrate and stroma on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_addon/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Breast Cancer: IDC and DCIS (IDC sample)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">IDC, DCIS, myoepithelial layer, lymphoid infiltrate and stroma on H&amp;E with a gene picker.</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_dcis/">Open gallery</a></div>
+        </article>
+        <article class="card">
+          <h3>Breast Cancer: IDC (Atera whole transcriptome)</h3>
+          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
+          <p class="desc">IDC, inCAF area, immunostromal area, normal epithelial and stroma (fresh frozen) on H&amp;E with a gene picker (Atera whole transcriptome).</p>
+          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/atera_wta_breast_cancer/">Open gallery</a></div>
         </article>
       </div>
     </section>
 
-    <!-- =========================
-         Human Brain
-         ========================= -->
-    <section id="human-brain" class="section">
-      <h2>Human Brain</h2>
-      <p>
-        Brain tumours, brain metastases and tumour-adjacent normal brain (GEO GSE349917).
-      </p>
-
-      <div class="grid" aria-label="Human Brain galleries">
-        <article class="card">
-          <h3>Brain: Tumour-adjacent Normal</h3>
-          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
-          <p class="desc">Cortical layers, white matter, meninges and vessels on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_normal_brain/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Glioblastoma (IDH wild-type)</h3>
-          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
-          <p class="desc">Cellular tumour, hypoxic zones, infiltrating edge and vessels on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_gbm/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Astrocytoma Grade 3 (IDH-mutant)</h3>
-          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
-          <p class="desc">Diffuse astrocytoma, vessels, reactive astrocytes and residual neurons on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_astrocytoma_g3/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Brain Metastasis: Lung</h3>
-          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
-          <p class="desc">Metastatic carcinoma, macrophage areas, reactive brain and vessels on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_met_lung/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Brain Metastasis: Breast</h3>
-          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
-          <p class="desc">Metastatic carcinoma, necrosis, hypoxic tumour, immune stroma and adjacent brain on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_met_breast/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Brain Metastasis: Thyroid</h3>
-          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
-          <p class="desc">Papillary carcinoma, fibrovascular cores and fibrous stroma on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_met_thyroid/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Brain Metastasis: Melanoma</h3>
-          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
-          <p class="desc">Metastatic melanoma with stroma, vessels and reactive brain on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_met_melanoma/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Brain Metastasis: Kidney</h3>
-          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
-          <p class="desc">Metastatic renal cell carcinoma on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/xenium_met_kidney/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Hippocampus (Atera whole transcriptome)</h3>
-          <div class="meta"><span class="pill">Organ: Brain</span><span class="pill">Status: Available</span></div>
-          <p class="desc">Non-diseased hippocampus (fresh frozen): neuronal layers, white-matter-like, glial and vascular regions on H&amp;E with a gene picker (Atera whole transcriptome).</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_brain/atera_wta_hippocampus/">Open gallery</a></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- =========================
-         Human Colorectal
-         ========================= -->
     <section id="human-colorectal" class="section">
-      <h2>Human Colorectal</h2>
+      <h2>Human Colorectal <span class="sec-n">1 page</span></h2>
       <p>
         Colorectal galleries.
       </p>
 
-      <div class="grid" aria-label="Human Colorectal galleries">
+      <div class="grid g3" aria-label="Human Colorectal galleries">
         <article class="card">
           <h3>Colorectal Cancer (Atera whole transcriptome)</h3>
           <div class="meta"><span class="pill">Organ: Colorectal</span><span class="pill">Status: Available</span></div>
@@ -455,16 +469,13 @@
       </div>
     </section>
 
-    <!-- =========================
-         Human Prostate
-         ========================= -->
     <section id="human-prostate" class="section">
-      <h2>Human Prostate</h2>
+      <h2>Human Prostate <span class="sec-n">1 page</span></h2>
       <p>
         Prostate-related galleries.
       </p>
 
-      <div class="grid" aria-label="Human Prostate galleries">
+      <div class="grid g3" aria-label="Human Prostate galleries">
         <article class="card">
           <h3>Prostate Adenocarcinoma</h3>
           <div class="meta">
@@ -481,16 +492,75 @@
       </div>
     </section>
 
-    <!-- =========================
-         Mouse Embryo
-         ========================= -->
+    <section id="human-skin" class="section">
+      <h2>Human Skin <span class="sec-n">4 pages</span></h2>
+      <p>
+        Skin-related galleries.
+      </p>
+
+      <div class="grid g3" aria-label="Human Skin galleries">
+        <article class="card">
+          <h3>Normal Skin</h3>
+          <div class="meta">
+            <span class="pill">Organ: Skin</span>
+            <span class="pill">Status: Available</span>
+          </div>
+          <p class="desc">
+            Structures detected from Xenium spatial RNA data, overlaid on H&amp;E. Pick any gene of the panel to plot its expression.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/gallery/human_skin/normal_skin/">Open gallery</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Melanoma 1</h3>
+          <div class="meta">
+            <span class="pill">Organ: Skin</span>
+            <span class="pill">Status: Available</span>
+          </div>
+          <p class="desc">
+            Melanoma nodule with its immune rim: structures on H&amp;E with a gene picker (Human Skin Panel with add-on, 382 genes).
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/gallery/human_skin/melanoma_1/">Open gallery</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Melanoma 2</h3>
+          <div class="meta">
+            <span class="pill">Organ: Skin</span>
+            <span class="pill">Status: Available</span>
+          </div>
+          <p class="desc">
+            Melanoma with tumour nests and fibrovascular septa: structures on H&amp;E with a gene picker (Human Skin Panel, 282 genes).
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/gallery/human_skin/melanoma_2/">Open gallery</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Primary Dermal Melanoma</h3>
+          <div class="meta">
+            <span class="pill">Organ: Skin</span>
+            <span class="pill">Status: Available</span>
+          </div>
+          <p class="desc">
+            Dermal melanoma with inflamed stroma: structures on H&amp;E with a gene picker (5K Pan Tissue and Pathways Panel, 5,006 genes).
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/gallery/human_skin/dermal_melanoma/">Open gallery</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="mouse-embryo" class="section">
-      <h2>Mouse Embryo</h2>
+      <h2>Mouse Embryo <span class="sec-n">1 page</span></h2>
       <p>
         Mouse embryo galleries.
       </p>
 
-      <div class="grid" aria-label="Mouse Embryo galleries">
+      <div class="grid g3" aria-label="Mouse Embryo galleries">
         <article class="card">
           <h3>Mouse Embryo E15.5 (MERFISH)</h3>
           <div class="meta">
@@ -507,16 +577,36 @@
       </div>
     </section>
 
-    <!-- =========================
-         Human Breast
-         ========================= -->
-    <section id="human-breast" class="section">
-      <h2>Human Breast</h2>
-      <p>
-        Breast-related galleries.
-      </p>
-
-      <div class="grid" aria-label="Human Breast galleries">
+    <details class="legacy" id="preview-galleries">
+      <summary>H&amp;E preview galleries without structure outlines (3)</summary>
+      <p class="bm-note">Earlier image galleries: H&amp;E previews only, no structure outlines and no gene picker.</p>
+      <div class="grid g3" aria-label="H&amp;E preview galleries">
+        <article class="card">
+          <h3>Normal Lung</h3>
+          <div class="meta">
+            <span class="pill">Organ: Lung</span>
+            <span class="pill">Status: Available</span>
+          </div>
+          <p class="desc">
+            Reference gallery for normal lung tissue (baseline morphology & spatial patterns).
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/gallery/human_lung/normal_lung/">Open gallery</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Lung Adenocarcinoma Spectrum</h3>
+          <div class="meta">
+            <span class="pill">Organ: Lung</span>
+            <span class="pill">Status: Available</span>
+          </div>
+          <p class="desc">
+            A gallery spanning lung adenocarcinoma states/regions to support comparative learning and annotation.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/gallery/human_lung/luad_spectrum/">Open gallery</a>
+          </div>
+        </article>
         <article class="card">
           <h3>Human Breast Biomarkers</h3>
           <div class="meta">
@@ -530,153 +620,9 @@
             <a class="btn btn-primary" href="/gallery/human_breast/biomarkers/">Open gallery</a>
           </div>
         </article>
-
-        <article class="card">
-          <h3>Breast Cancer: IDC and DCIS</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">IDC, DCIS, myoepithelial layer, lymphoid infiltrate and stroma on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_dcis_rep1/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast DCIS with Necrosis (section S2 bottom)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">DCIS, comedo necrosis, lymphoid aggregates and stroma on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_dcis_s2_bot/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast DCIS (section S1 top)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">DCIS subtypes, normal ducts and lobules, and stroma on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_dcis_s1_top/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast DCIS (section S1 bottom)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">DCIS subtypes, myoepithelial layer, immune-rich and fibrous stroma on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_dcis_s1_bot/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast IDC (section S3 bottom)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">IDC, tumour stroma, immune areas and adipose tissue on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_s3_bot/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast Cancer: IDC and DCIS (replicate 2)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">IDC, DCIS, myoepithelial layer, lymphoid areas, stroma and adipose tissue on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_dcis_rep2/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Normal Breast (section S2 top)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">Normal lobules (TDLU), normal large ducts and stroma on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_normal_s2_top/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast DCIS (section S1 middle)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">DCIS, myoepithelial layer, stroma and adipose tissue on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_dcis_s1_mid/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast DCIS (section S4 middle)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">DCIS subtypes, myoepithelial layer, intraductal macrophages and stroma on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_dcis_s4_mid/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast IDC (section S2 middle)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">IDC, lymphoid infiltrate, myoepithelial layer and stroma on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_s2_mid/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast IDC (section S3 middle)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">IDC subtypes, tumour stroma, vessels and T-cell infiltrate on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_s3_mid/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast IDC (section S4 bottom)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">IDC and tumour stroma on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_s4_bot/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast ILC</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">Invasive lobular carcinoma, reactive stroma, immune areas and breast stroma on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_ilc/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast IDC and DCIS (panel with add-on)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">IDC, DCIS, myoepithelial layer, lymphoid infiltrate and stroma on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_addon/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast Cancer: IDC and DCIS (IDC sample)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">IDC, DCIS, myoepithelial layer, lymphoid infiltrate and stroma on H&amp;E with a gene picker.</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/xenium_idc_dcis/">Open gallery</a></div>
-        </article>
-
-        <article class="card">
-          <h3>Breast Cancer: IDC (Atera whole transcriptome)</h3>
-          <div class="meta"><span class="pill">Organ: Breast</span><span class="pill">Status: Available</span></div>
-          <p class="desc">IDC, inCAF area, immunostromal area, normal epithelial and stroma (fresh frozen) on H&amp;E with a gene picker (Atera whole transcriptome).</p>
-          <div class="actions"><a class="btn btn-primary" href="/gallery/human_breast/atera_wta_breast_cancer/">Open gallery</a></div>
-        </article>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        <article class="card">
-          <h3>More Breast Galleries</h3>
-          <div class="meta">
-            <span class="pill">Organ: Breast</span>
-            <span class="pill">Status: Coming soon</span>
-          </div>
-          <p class="desc">
-            Additional breast conditions, regions, and assay-specific collections will appear here.
-          </p>
-          <div class="actions">
-            <a class="btn btn-ghost" href="#human-lung">Back to Human Lung</a>
-          </div>
-        </article>
       </div>
-    </section>
+    </details>
 
-    <p class="footnote">
-      Tip: use the category hubs from the Database page for browsing by organ; use this page as a clean global index.
-    </p>
   </main>
 </body>
 </html>
