@@ -6,6 +6,9 @@ Keep entries short and practical.
 ---
 
 ## 2026-12-04
+- Gallery: added `/gallery/mouse_brain/` (81 adult mouse brain coronal sections from public GEO data, 61 Xenium and 20 MERFISH/MERSCOPE):
+  a thumbnail index in rostral-to-caudal order and one page per section with HistoSeg structures and candidate anatomical names
+  (from markers and position; not checked against H&E or a registered atlas). New Mouse Brain group and mouse-head entry in the hub.
 - Renamed the collection of annotated tissue sections to "Tissue Molecular Anatomy" (was "All Galleries (Hub)" on `/gallery/`,
   "Atlas" in the navigation and "Tissue Atlas" on the homepage). URLs are unchanged. The separate Database page keeps its name.
 - Gallery hub (`/gallery/`) reorganised: the 34 pages with structure outlines come first, grouped by organ, under a
