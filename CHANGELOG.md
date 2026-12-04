@@ -6,9 +6,9 @@ Keep entries short and practical.
 ---
 
 ## 2026-12-04
-- Landing view: `/gallery/` now opens with the normal human skin section shown twice, side by side: H&E with named structures
-  (tissue anatomy) and the same section with MKI67 transcripts per cell (molecular). The skin page gained an embed mode
-  (`?embed=1`, optional `names=0` and `gene=`) used for these two pictures.
+- Landing view: below the body-map index, `/gallery/` shows one example picture: the normal human skin section, H&E with named
+  structures and MKI67 transcripts per cell on top. The skin page gained an embed mode (`?embed=1`, optional `gene=`, `he=`, `names=0`).
+  Subtitle changed to "Tissue structure dissected by molecular profiling."
 - Site reduced to Tissue Molecular Anatomy: the navigation and footer no longer link to Database, Challenge, Book, Start here,
   Open Submissions, AI Product and Roadmap, the sign-up/sign-in buttons are hidden, and the homepage opens `/gallery/`.
   The hidden pages were not deleted (former homepage: `/?full=1`).

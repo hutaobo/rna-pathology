@@ -343,6 +343,7 @@
     cv.addEventListener("pointerleave", () => pick(null));
     cv.addEventListener("pointerdown", () => pick(null));
     fit();
+    if (Q.get("he")) { $("alpha").value = Q.get("he"); alphaTouched = true; }   // H&E opacity, 0-100
     if (Q.get("gene")) setGene(Q.get("gene"));
   })();
   </script>
