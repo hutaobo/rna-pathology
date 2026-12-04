@@ -6,6 +6,9 @@ Keep entries short and practical.
 ---
 
 ## 2026-12-04
+- Site reduced to Tissue Molecular Anatomy: the navigation and footer no longer link to Database, Challenge, Book, Start here,
+  Open Submissions, AI Product and Roadmap, the sign-up/sign-in buttons are hidden, and the homepage opens `/gallery/`.
+  The hidden pages were not deleted (former homepage: `/?full=1`).
 - Gallery: added `/gallery/mouse_brain/` (81 adult mouse brain coronal sections from public GEO data, 61 Xenium and 20 MERFISH/MERSCOPE):
   a thumbnail index in rostral-to-caudal order and one page per section with HistoSeg structures and candidate anatomical names
   (from markers and position; not checked against H&E or a registered atlas). New Mouse Brain group and mouse-head entry in the hub.

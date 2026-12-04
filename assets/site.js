@@ -25,15 +25,8 @@
   const NAV_ITEMS = [
     // Interactive H&E + structure + gene pages (gallery hub)
     { href: "/gallery/", label: "Tissue Molecular Anatomy" },
-    { href: "/database.html", label: "Database" },
-    { href: "/challenge.html", label: "Challenge" },
-    { href: "/book/", label: "Book" },
-    { href: "/#start-here", label: "Start here" },
-
-    // NEW: Open Submissions
-    { href: "/open/", label: "Open Submissions" },
-
-    { href: "/ai/", label: "AI Product" },
+    // 2026-12-04: the other sections (Database, Challenge, Book, Start here, Open Submissions, AI Product)
+    // are hidden from the navigation; their pages still exist.
   ];
 
   // ---- Supabase Auth (shared) ----
@@ -180,7 +173,7 @@
       </div>
 
       <!-- Auth cluster (shared across pages) -->
-      <div class="nav-auth" aria-label="Account actions">
+      <div class="nav-auth" aria-label="Account actions" style="display:none;">
         <a id="navSignUp" class="nav-auth-btn" href="${signUpUrl}">Sign up</a>
         <a id="navSignIn" class="nav-auth-btn" href="${signInUrl}">Sign in</a>
 
@@ -210,17 +203,9 @@
       <div class="muted">© <span id="siteYear">${year}</span> RNA-Pathology.com</div>
 
       <div class="footer-links">
-        <a href="${joinUrl(basePath, "/database.html")}">Database</a>
-        <a href="${joinUrl(basePath, "/challenge.html")}">Challenge</a>
-        <a href="${joinUrl(basePath, "/book/")}">Book</a>
-
-        <!-- NEW: Open Submissions -->
-        <a href="${joinUrl(basePath, "/open/")}">Open Submissions</a>
-
-        <a href="${joinUrl(basePath, "/roadmap/")}">Roadmap</a>
+        <a href="${joinUrl(basePath, "/gallery/")}">Tissue Molecular Anatomy</a>
         <a href="${joinUrl(basePath, "/access/")}">Access / Legal</a>
         <a href="${joinUrl(basePath, "/legal/privacy.html")}">Privacy</a>
-        <a href="${joinUrl(basePath, "/")}">Home</a>
       </div>
 
       <div class="footer-qr" aria-label="QR code to share RNA-Pathology.com">
