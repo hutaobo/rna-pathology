@@ -6,6 +6,7 @@ Keep entries short and practical.
 ---
 
 ## 2026-12-04
+- Renamed "Tissue Molecular Anatomy" to "Spatial Pathology Atlas" (navigation, footer, hub title, breadcrumbs and back links).
 - Landing view: below the body-map index, `/gallery/` shows one example picture: the normal human skin section, H&E with named
   structures and MKI67 transcripts per cell on top. The skin page gained an embed mode (`?embed=1`, optional `gene=`, `he=`, `names=0`).
   Subtitle changed to "Tissue structure dissected by molecular profiling."

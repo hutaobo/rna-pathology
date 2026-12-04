@@ -24,7 +24,7 @@
   // Brand already links to Home, so we omit a separate "Home" item.
   const NAV_ITEMS = [
     // Interactive H&E + structure + gene pages (gallery hub)
-    { href: "/gallery/", label: "Tissue Molecular Anatomy" },
+    { href: "/gallery/", label: "Spatial Pathology Atlas" },
     // 2026-12-04: the other sections (Database, Challenge, Book, Start here, Open Submissions, AI Product)
     // are hidden from the navigation; their pages still exist.
   ];
@@ -203,7 +203,7 @@
       <div class="muted">© <span id="siteYear">${year}</span> RNA-Pathology.com</div>
 
       <div class="footer-links">
-        <a href="${joinUrl(basePath, "/gallery/")}">Tissue Molecular Anatomy</a>
+        <a href="${joinUrl(basePath, "/gallery/")}">Spatial Pathology Atlas</a>
         <a href="${joinUrl(basePath, "/access/")}">Access / Legal</a>
         <a href="${joinUrl(basePath, "/legal/privacy.html")}">Privacy</a>
       </div>
