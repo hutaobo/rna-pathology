@@ -6,6 +6,8 @@ Keep entries short and practical.
 ---
 
 ## 2026-12-04
+- Renamed the collection of annotated tissue sections to "Tissue Molecular Anatomy" (was "All Galleries (Hub)" on `/gallery/`,
+  "Atlas" in the navigation and "Tissue Atlas" on the homepage). URLs are unchanged. The separate Database page keeps its name.
 - Gallery hub (`/gallery/`) reorganised: the 34 pages with structure outlines come first, grouped by organ, under a
   body-map index (human figures and a mouse, with page counts per organ that link to each group). The three older
   H&E preview galleries without outlines moved to a collapsed block at the end. The "coming soon" card was removed.
