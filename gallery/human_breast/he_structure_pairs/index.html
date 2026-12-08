@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script defer src="/assets/site.js"></script>
+
+  <title>Breast: H&amp;E and epithelial structures (normal, DCIS, invasive) | RNA-Pathology</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="H&amp;E images next to epithelial HistoSeg structures called normal, DCIS or invasive in 24 human breast Xenium sections from three public datasets." />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B2L5CDD57"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B2L5CDD57');
+  </script>
+
+  <style>
+    .page-wrap { max-width: 1180px; margin: 0 auto; padding: 44px 20px 80px; }
+    .crumbs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 22px; font-size: 0.95rem;
+      color: var(--muted, rgba(231, 236, 245, 0.72)); }
+    .crumbs a { color: var(--primary, #7aa7ff); text-decoration: none; font-weight: 700; }
+    .crumbs a:hover { text-decoration: underline; }
+    .page-title { margin: 0 0 10px; font-size: 2.1rem; line-height: 1.15; letter-spacing: -0.02em; color: var(--text, #e7ecf5); }
+    .page-subtitle, .ds p, .note { color: var(--muted, rgba(231, 236, 245, 0.72)); line-height: 1.7; max-width: 92ch; }
+    .page-subtitle { margin: 0 0 14px; }
+    .key { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px 0 26px; font-size: 0.92rem; color: var(--text, #e7ecf5); }
+    .key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+    .ds { margin-top: 44px; }
+    .ds h2 { margin: 0 0 8px; font-size: 1.45rem; color: var(--text, #e7ecf5); }
+    .ds p { margin: 0 0 10px; }
+    .ds a, .note a { color: var(--primary, #7aa7ff); }
+    .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .jump a { padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; text-decoration: none;
+      border: 1px solid var(--border, rgba(231, 236, 245, 0.14)); color: var(--text, #e7ecf5); background: rgba(255,255,255,0.04); }
+    .jump a:hover { border-color: var(--primary, #7aa7ff); }
+    .pair { margin: 0 0 22px; background: #fff; border-radius: 14px; padding: 12px 14px 14px; scroll-margin-top: 80px;
+      border: 1px solid var(--border, rgba(231, 236, 245, 0.14)); }
+    .pair figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 8px; }
+    .pair h3 { margin: 0; font-size: 1.05rem; color: #111827; }
+    .pair .gsm { font-weight: 500; color: #4b5563; font-size: 0.9rem; margin-left: 6px; }
+    .pair .fm { font-size: 0.86rem; color: #4b5563; }
+    .pair img { display: block; width: 100%; height: auto; }
+    .note { margin-top: 30px; font-size: 0.93rem; }
+  </style>
+</head>
+
+<body>
+  <main class="page-wrap">
+    <div class="crumbs">
+      <a href="/gallery/index.html">Spatial Pathology Atlas</a>
+      <span>•</span>
+      <a href="/gallery/index.html#human-breast">Human Breast</a>
+      <span>•</span>
+      <span>H&amp;E and epithelial structures</span>
+    </div>
+
+    <h1 class="page-title">Breast: H&amp;E and epithelial structures</h1>
+    <p class="page-subtitle">
+      24 human breast Xenium sections from three public datasets. For each section the epithelial HistoSeg structures
+      (structures in which at least 40% of cells are epithelial) are shown with a candidate call of normal, DCIS or invasive.
+      Where an openly licensed H&amp;E image exists, it is shown registered to the Xenium coordinates with the structure outlines on top.
+      Click an image to open it at full size.
+    </p>
+    <div class="key" aria-label="Colour key">
+      <span><i style="background:#1B9E3A"></i>Normal</span>
+      <span><i style="background:#3B6FE0"></i>DCIS</span>
+      <span><i style="background:#D55E00"></i>Invasive</span>
+      <span><i style="background:#E5E5E5"></i>Non-epithelial tissue</span>
+    </div>
+    <p class="note" style="margin-top:0">
+      The calls are candidate annotations made from structure marker genes, structure shape and the H&amp;E image.
+      They have not been reviewed by a pathologist and are not diagnoses. Shades of one colour separate different structures of the same class.
+      Each legend lists: call (confidence), structure, cells, area, epithelial cell share and top marker genes. Scale bars: 1 mm.
+    </p>
+
+    <section class="ds" id="gse350571">
+      <h2>GSE350571 — Xenium Prime 5K, 6 sections</h2>
+      <p>
+        Invasive breast cancer sections. Transcript data: GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE350571">GSE350571</a>.
+        H&amp;E images: BioImage Archive <a href="https://doi.org/10.6019/S-BIAD3080">S-BIAD3080</a> (CC0), downsampled and registered to the Xenium coordinates.
+        Left: H&amp;E with structure outlines. Right: structure map.
+      </p>
+      <div class="jump"><a href="#P17">P17</a> <a href="#P22">P22</a> <a href="#P24">P24</a> <a href="#P26">P26</a> <a href="#P29">P29</a> <a href="#P32">P32</a></div>
+      <figure class="pair" id="P17"><figcaption><h3>P17</h3><span class="fm">Candidate calls: Normal, Invasive</span></figcaption><a href="img/P17.jpg"><img loading="lazy" src="img/P17.jpg" width="2114" height="1808" alt="GSE350571 P17: registered H&amp;E with structure outlines, and epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="P22"><figcaption><h3>P22</h3><span class="fm">Candidate calls: Normal, Invasive</span></figcaption><a href="img/P22.jpg"><img loading="lazy" src="img/P22.jpg" width="2114" height="1358" alt="GSE350571 P22: registered H&amp;E with structure outlines, and epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="P24"><figcaption><h3>P24</h3><span class="fm">Candidate calls: Normal, Invasive</span></figcaption><a href="img/P24.jpg"><img loading="lazy" src="img/P24.jpg" width="2114" height="1509" alt="GSE350571 P24: registered H&amp;E with structure outlines, and epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="P26"><figcaption><h3>P26</h3><span class="fm">Candidate calls: Normal, Invasive</span></figcaption><a href="img/P26.jpg"><img loading="lazy" src="img/P26.jpg" width="2114" height="1219" alt="GSE350571 P26: registered H&amp;E with structure outlines, and epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="P29"><figcaption><h3>P29</h3><span class="fm">Candidate calls: Normal, DCIS, Invasive</span></figcaption><a href="img/P29.jpg"><img loading="lazy" src="img/P29.jpg" width="2114" height="1389" alt="GSE350571 P29: registered H&amp;E with structure outlines, and epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="P32"><figcaption><h3>P32</h3><span class="fm">Candidate calls: Invasive</span></figcaption><a href="img/P32.jpg"><img loading="lazy" src="img/P32.jpg" width="2114" height="1266" alt="GSE350571 P32: registered H&amp;E with structure outlines, and epithelial HistoSeg structure map"></a></figure>
+    </section>
+
+    <section class="ds" id="sbiad2146">
+      <h2>S-BIAD2146 (STHELAR) — Xenium, 3 sections</h2>
+      <p>
+        Breast slides s0, s1 and s3 of the STHELAR dataset, BioImage Archive <a href="https://doi.org/10.6019/S-BIAD2146">S-BIAD2146</a>,
+        licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes made here: the H&amp;E images were downsampled
+        and structure outlines were drawn on them. Left: H&amp;E with structure outlines. Right: structure map.
+      </p>
+      <div class="jump"><a href="#breast_s0">breast_s0</a> <a href="#breast_s1">breast_s1</a> <a href="#breast_s3">breast_s3</a></div>
+      <figure class="pair" id="breast_s0"><figcaption><h3>breast_s0</h3><span class="fm">Candidate calls: DCIS, Invasive</span></figcaption><a href="img/breast_s0.jpg"><img loading="lazy" src="img/breast_s0.jpg" width="2253" height="1384" alt="S-BIAD2146 breast_s0: registered H&amp;E with structure outlines, and epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="breast_s1"><figcaption><h3>breast_s1</h3><span class="fm">Candidate calls: Normal, Invasive</span></figcaption><a href="img/breast_s1.jpg"><img loading="lazy" src="img/breast_s1.jpg" width="2253" height="2413" alt="S-BIAD2146 breast_s1: registered H&amp;E with structure outlines, and epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="breast_s3"><figcaption><h3>breast_s3</h3><span class="fm">Candidate calls: Normal, ILC</span></figcaption><a href="img/breast_s3.jpg"><img loading="lazy" src="img/breast_s3.jpg" width="2253" height="1207" alt="S-BIAD2146 breast_s3: registered H&amp;E with structure outlines, and epithelial HistoSeg structure map"></a></figure>
+    </section>
+
+    <section class="ds" id="gse348584">
+      <h2>GSE348584 — Xenium, 15 sections (structure maps only)</h2>
+      <p>
+        DCIS and normal breast sections. Transcript data: GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE348584">GSE348584</a>.
+        The H&amp;E images of these sections were published in <a href="https://doi.org/10.1126/science.aef4622">Science (doi:10.1126/science.aef4622)</a>
+        and are not reproduced here; the figure that shows each section is given with the map. Map orientation follows the published figure where one exists.
+      </p>
+      <div class="jump"><a href="#pt13">pt13</a> <a href="#pt21">pt21</a> <a href="#pt22">pt22</a> <a href="#pt25">pt25</a> <a href="#pt28">pt28</a> <a href="#pt30">pt30</a> <a href="#pt32">pt32</a> <a href="#pt41">pt41</a> <a href="#pt85">pt85</a> <a href="#pt89">pt89</a> <a href="#ECIS24T">ECIS24T</a> <a href="#HBCA67L1">HBCA67L1</a> <a href="#HBCA59R2">HBCA59R2</a> <a href="#HBCA61L2">HBCA61L2</a> <a href="#HBCA65L2">HBCA65L2</a></div>
+      <figure class="pair" id="pt13"><figcaption><h3>pt13 <span class='gsm'>GSM10075610</span></h3><span class="fm">Candidate calls: Normal, DCIS · Published H&amp;E: Fig. S3A</span></figcaption><a href="img/pt13.png"><img loading="lazy" src="img/pt13.png" width="2145" height="938" alt="GSE348584 pt13: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="pt21"><figcaption><h3>pt21 <span class='gsm'>GSM10075611</span></h3><span class="fm">Candidate calls: DCIS · Published H&amp;E: Fig. S5G</span></figcaption><a href="img/pt21.png"><img loading="lazy" src="img/pt21.png" width="2173" height="968" alt="GSE348584 pt21: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="pt22"><figcaption><h3>pt22 <span class='gsm'>GSM10075606</span></h3><span class="fm">Candidate calls: Normal, DCIS · Published H&amp;E: none in the article; a Visium H&amp;E of the same patient is on GEO (GSM10083688)</span></figcaption><a href="img/pt22.png"><img loading="lazy" src="img/pt22.png" width="2052" height="950" alt="GSE348584 pt22: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="pt25"><figcaption><h3>pt25 <span class='gsm'>GSM10075605</span></h3><span class="fm">Candidate calls: Normal, DCIS · Published H&amp;E: Fig. 2J</span></figcaption><a href="img/pt25.png"><img loading="lazy" src="img/pt25.png" width="1991" height="623" alt="GSE348584 pt25: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="pt28"><figcaption><h3>pt28 <span class='gsm'>GSM10075607</span></h3><span class="fm">Candidate calls: DCIS · Published H&amp;E: Fig. S4C</span></figcaption><a href="img/pt28.png"><img loading="lazy" src="img/pt28.png" width="2091" height="713" alt="GSE348584 pt28: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="pt30"><figcaption><h3>pt30 <span class='gsm'>GSM10075609</span></h3><span class="fm">Candidate calls: Normal, DCIS · Published H&amp;E: Fig. S3C</span></figcaption><a href="img/pt30.png"><img loading="lazy" src="img/pt30.png" width="2112" height="736" alt="GSE348584 pt30: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="pt32"><figcaption><h3>pt32 <span class='gsm'>GSM10075612</span></h3><span class="fm">Candidate calls: Normal, DCIS · Published H&amp;E: Fig. S3D</span></figcaption><a href="img/pt32.png"><img loading="lazy" src="img/pt32.png" width="2163" height="803" alt="GSE348584 pt32: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="pt41"><figcaption><h3>pt41 <span class='gsm'>GSM10075604</span></h3><span class="fm">Candidate calls: Normal, DCIS · Published H&amp;E: Fig. 4E</span></figcaption><a href="img/pt41.png"><img loading="lazy" src="img/pt41.png" width="2131" height="1186" alt="GSE348584 pt41: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="pt85"><figcaption><h3>pt85 <span class='gsm'>GSM10075614</span></h3><span class="fm">Candidate calls: Normal · Published H&amp;E: Fig. S7G (candidate match by tissue shape, not verified)</span></figcaption><a href="img/pt85.png"><img loading="lazy" src="img/pt85.png" width="2074" height="872" alt="GSE348584 pt85: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="pt89"><figcaption><h3>pt89 <span class='gsm'>GSM10075618</span></h3><span class="fm">Candidate calls: Normal · Published H&amp;E: Fig. S7F (candidate match by tissue shape, not verified)</span></figcaption><a href="img/pt89.png"><img loading="lazy" src="img/pt89.png" width="2025" height="1027" alt="GSE348584 pt89: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="ECIS24T"><figcaption><h3>ECIS24T <span class='gsm'>GSM10075608</span></h3><span class="fm">Candidate calls: DCIS · Published H&amp;E: none</span></figcaption><a href="img/ECIS24T.png"><img loading="lazy" src="img/ECIS24T.png" width="2106" height="499" alt="GSE348584 ECIS24T: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="HBCA67L1"><figcaption><h3>HBCA67L1 <span class='gsm'>GSM10075613</span></h3><span class="fm">Candidate calls: Normal · Published H&amp;E: none (normal breast donor)</span></figcaption><a href="img/HBCA67L1.png"><img loading="lazy" src="img/HBCA67L1.png" width="2052" height="505" alt="GSE348584 HBCA67L1: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="HBCA59R2"><figcaption><h3>HBCA59R2 <span class='gsm'>GSM10075615</span></h3><span class="fm">Candidate calls: Normal · Published H&amp;E: none (normal breast donor)</span></figcaption><a href="img/HBCA59R2.png"><img loading="lazy" src="img/HBCA59R2.png" width="2097" height="562" alt="GSE348584 HBCA59R2: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="HBCA61L2"><figcaption><h3>HBCA61L2 <span class='gsm'>GSM10075616</span></h3><span class="fm">Candidate calls: Normal · Published H&amp;E: none (normal breast donor)</span></figcaption><a href="img/HBCA61L2.png"><img loading="lazy" src="img/HBCA61L2.png" width="2061" height="1093" alt="GSE348584 HBCA61L2: epithelial HistoSeg structure map"></a></figure>
+<figure class="pair" id="HBCA65L2"><figcaption><h3>HBCA65L2 <span class='gsm'>GSM10075617</span></h3><span class="fm">Candidate calls: Normal · Published H&amp;E: none (normal breast donor)</span></figcaption><a href="img/HBCA65L2.png"><img loading="lazy" src="img/HBCA65L2.png" width="2012" height="505" alt="GSE348584 HBCA65L2: epithelial HistoSeg structure map"></a></figure>
+    </section>
+
+    <p class="note">
+      Structures were computed with HistoSeg from the public transcript data. Images on this page other than the H&amp;E images are our own work.
+      <a href="/gallery/index.html#human-breast">Back to Human Breast</a>
+    </p>
+  </main>
+</body>
+</html>

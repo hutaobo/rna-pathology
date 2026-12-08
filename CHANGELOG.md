@@ -5,6 +5,13 @@ Keep entries short and practical.
 
 ---
 
+## 2026-12-08
+- Gallery: added `/gallery/human_breast/he_structure_pairs/` (static images): epithelial HistoSeg structures with candidate calls of
+  normal, DCIS or invasive in 24 human breast Xenium sections. GSE350571 (6 sections) with registered H&E from BioImage Archive
+  S-BIAD3080 (CC0); S-BIAD2146 / STHELAR (3 sections, CC BY 4.0); GSE348584 (15 sections) as structure maps only, because the H&E
+  images published in Science (doi:10.1126/science.aef4622) are not openly licensed. Calls are not reviewed by a pathologist.
+  Human Breast group in the hub now lists 17 pages.
+
 ## 2026-12-04
 - Renamed "Tissue Molecular Anatomy" to "Spatial Pathology Atlas" (navigation, footer, hub title, breadcrumbs and back links).
 - Landing view: below the body-map index, `/gallery/` shows one example picture: the normal human skin section, H&E with named
