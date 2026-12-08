@@ -20,6 +20,12 @@ Keep entries short and practical.
   the authors' cell-type labels; not pathologist-reviewed), all 330 panel genes in the picker, and the H&E deposited with each
   sample. No alignment was supplied, so the H&E was placed with an affine fitted to the density of nuclei (correlation 0.81-0.95).
   Human Breast group now lists 29 pages.
+- Gallery: new group "Mouse Models" with 16 pages `/gallery/mouse_models/gse290529_d2_con_rep1/` ... `_d7_w0166_rep4/` (GEO GSE290529,
+  Xenium Prime 5K mouse, MB49 mouse bladder cancer cell line grown subcutaneously in mice; day 2 and day 7, PBS control and W0166,
+  four replicates each): HistoSeg structures with rule-based candidate names (not pathologist-reviewed) and a gene picker with the
+  genes most enriched in the structures. No H&E of the profiled sections is available: the page background is a cell-density map,
+  and a thumbnail of the published H&E of the same treatment group (Lee et al., Sci Rep, Fig. 4B, CC BY 4.0) is shown in the note.
+  Hub total is now 144 pages.
 
 ## 2026-12-04
 - Renamed "Tissue Molecular Anatomy" to "Spatial Pathology Atlas" (navigation, footer, hub title, breadcrumbs and back links).
