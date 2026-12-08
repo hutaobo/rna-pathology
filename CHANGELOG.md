@@ -15,6 +15,11 @@ Keep entries short and practical.
   registered H&E (BioImage Archive S-BIAD3080, CC0), all HistoSeg structures with candidate names (epithelial structures called
   normal, DCIS or invasive; other structures named from marker genes; not pathologist-reviewed) and a gene picker with the
   ~500 genes most enriched in the structures. Human Breast group now lists 23 pages.
+- Gallery: added six pages `/gallery/human_breast/gse319940_097/`, `_047/`, `_089/`, `_100/`, `_046/`, `_049/` (GEO GSE319940, Xenium,
+  HER2-positive breast cancer diagnostic biopsies, fresh frozen): HistoSeg structures with candidate names (from marker genes and
+  the authors' cell-type labels; not pathologist-reviewed), all 330 panel genes in the picker, and the H&E deposited with each
+  sample. No alignment was supplied, so the H&E was placed with an affine fitted to the density of nuclei (correlation 0.81-0.95).
+  Human Breast group now lists 29 pages.
 
 ## 2026-12-04
 - Renamed "Tissue Molecular Anatomy" to "Spatial Pathology Atlas" (navigation, footer, hub title, breadcrumbs and back links).
