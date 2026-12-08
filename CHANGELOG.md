@@ -11,6 +11,10 @@ Keep entries short and practical.
   S-BIAD3080 (CC0); S-BIAD2146 / STHELAR (3 sections, CC BY 4.0); GSE348584 (15 sections) as structure maps only, because the H&E
   images published in Science (doi:10.1126/science.aef4622) are not openly licensed. Calls are not reviewed by a pathologist.
   Human Breast group in the hub now lists 17 pages.
+- Gallery: added six pages `/gallery/human_breast/gse350571_p17/` ... `_p32/` (GEO GSE350571, Xenium Prime 5K breast cancer sections):
+  registered H&E (BioImage Archive S-BIAD3080, CC0), all HistoSeg structures with candidate names (epithelial structures called
+  normal, DCIS or invasive; other structures named from marker genes; not pathologist-reviewed) and a gene picker with the
+  ~500 genes most enriched in the structures. Human Breast group now lists 23 pages.
 
 ## 2026-12-04
 - Renamed "Tissue Molecular Anatomy" to "Spatial Pathology Atlas" (navigation, footer, hub title, breadcrumbs and back links).
