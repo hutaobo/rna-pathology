@@ -26,6 +26,11 @@ Keep entries short and practical.
   genes most enriched in the structures. No H&E of the profiled sections is available: the page background is a cell-density map,
   and a thumbnail of the published H&E of the same treatment group (Lee et al., Sci Rep, Fig. 4B, CC BY 4.0) is shown in the note.
   Hub total is now 144 pages.
+- Gallery: four pages `/gallery/mouse_models/gse335211_kras_ctrl/`, `_kras_h3k36m/`, `_kras_setd2ko/`, `_kras_h3k36m_setd2ko/`
+  (GEO GSE335211, Xenium Prime 5K mouse, lungs of Kras G12D mice, genetically engineered model): HistoSeg structures with
+  candidate names written from marker genes (not pathologist-reviewed; "tumour" = region rich in alveolar type 2-like cells),
+  gene picker including Col10a1; background is a cell-density map (no H&E deposited). Slider label on all Mouse Models pages
+  changed from "H&E" to "Background". Mouse Models group now lists 20 pages; hub total 148.
 
 ## 2026-12-04
 - Renamed "Tissue Molecular Anatomy" to "Spatial Pathology Atlas" (navigation, footer, hub title, breadcrumbs and back links).
