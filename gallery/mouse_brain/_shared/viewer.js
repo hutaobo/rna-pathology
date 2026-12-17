@@ -8,6 +8,7 @@ const M = window.MB, $ = id => document.getElementById(id), cv = $('cv'), ctx = 
 let X = null, Y = null, S = null, C = null, sel = 0, csel = 0, view = {x: 0, y: 0, k: 0.1}, bySt = [], byCl = [], byStCl = {}, paths = {}, raf = 0, labs = [];
 const NS = M.structures.reduce((a, s) => Math.max(a, s.id), 0) + 1, byId = {}; M.structures.forEach(s => byId[s.id] = s);
 const hit = M.structures.slice().sort((a, b) => a.area - b.area);
+function esc(t){ return String(t).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[ch]); }
 const CL = M.clusters || [], clById = {}; CL.forEach(c => clById[c.id] = c);
 async function gunzip(t){ const b = atob(t), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
   return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
@@ -36,7 +37,7 @@ function ui(){
   ['cL', 'cO', 'cC'].forEach(i => $(i).onchange = draw); $('fit').onclick = fit;
   $('zi').onclick = () => zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 1.4); $('zo').onclick = () => zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 1 / 1.4);
   if ($('cll') && CL.length){
-    $('cll').innerHTML = CL.map(c => '<div class="cl" data-c="' + c.id + '" title="Cluster ' + c.id + ': ' + c.n.toLocaleString('en') + ' cells; coarse lineage ' + c.lin + '"><span class="sw" style="background:' + c.color + '"></span>C' + c.id + ' &middot; ' + c.lin + '</div>').join('');
+    $('cll').innerHTML = CL.map(c => '<div class="cl" data-c="' + c.id + '" title="' + esc(c.name || ('Cluster ' + c.id)) + ': ' + c.n.toLocaleString('en') + ' cells' + (c.lin ? '; coarse lineage ' + c.lin : '') + '"><span class="sw" style="background:' + c.color + '"></span>' + esc(c.name || ('C' + c.id)) + (c.lin && !c.name ? ' &middot; ' + c.lin : '') + '</div>').join('');
     document.querySelectorAll('.cl').forEach(e => e.addEventListener('click', () => selCluster(+e.dataset.c)));
   }
   if ($('cm')) $('cm').onchange = () => { if ($('clg')) $('clg').hidden = mode() !== 'c'; if (mode() === 'c' && !$('cC').checked) $('cC').checked = true; draw(); };
