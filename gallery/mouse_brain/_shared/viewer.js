@@ -40,7 +40,7 @@ function ui(){
     $('cll').innerHTML = CL.map(c => '<div class="cl" data-c="' + c.id + '" title="' + esc(c.name || ('Cluster ' + c.id)) + ': ' + c.n.toLocaleString('en') + ' cells' + (c.lin ? '; coarse lineage ' + c.lin : '') + '"><span class="sw" style="background:' + c.color + '"></span>' + esc(c.name || ('C' + c.id)) + (c.lin && !c.name ? ' &middot; ' + c.lin : '') + '</div>').join('');
     document.querySelectorAll('.cl').forEach(e => e.addEventListener('click', () => selCluster(+e.dataset.c)));
   }
-  if ($('cm')) $('cm').onchange = () => { if ($('clg')) $('clg').hidden = mode() !== 'c'; if (mode() === 'c' && !$('cC').checked) $('cC').checked = true; draw(); };
+  if ($('cm')) $('cm').onchange = () => { if ($('clg')) $('clg').hidden = mode() !== 'c'; if (mode() === 'c' && !$('cC').checked) $('cC').checked = true; draw(); }; if ($('cm') && $('cm').value === 'c' && $('clg')) $('clg').hidden = mode() !== 'c';
 }
 function resize(){ const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); draw(); }
 function fit(){ const r = cv.getBoundingClientRect(), m = r.width > 700 ? Math.min(420, r.width * 0.45) : 30; view.k = Math.min((r.width - m) / M.W, (r.height - 50) / M.H); view.x = -(r.width / view.k - M.W) / 2; view.y = -(r.height / view.k - M.H) / 2; draw(); }
