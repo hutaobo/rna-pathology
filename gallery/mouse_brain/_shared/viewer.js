@@ -43,7 +43,7 @@ function ui(){
   if ($('cm')) $('cm').onchange = () => { if ($('clg')) $('clg').hidden = mode() !== 'c'; if (mode() === 'c' && !$('cC').checked) $('cC').checked = true; draw(); }; if ($('cm') && $('cm').value === 'c' && $('clg')) $('clg').hidden = mode() !== 'c';
 }
 function resize(){ const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); draw(); }
-function fit(){ const r = cv.getBoundingClientRect(), m = r.width > 700 ? Math.min(420, r.width * 0.45) : 30; view.k = Math.min((r.width - m) / M.W, (r.height - 50) / M.H); view.x = -(r.width / view.k - M.W) / 2; view.y = -(r.height / view.k - M.H) / 2; draw(); }
+function fit(){ const r = cv.getBoundingClientRect(), ex = window.MB_FITEXTRA || 0, m = (r.width > 700 ? Math.min(420, r.width * 0.45) : 30) + ex; view.k = Math.min((r.width - m) / M.W, (r.height - 50) / M.H); view.x = -((r.width - ex) / view.k - M.W) / 2; view.y = -(r.height / view.k - M.H) / 2; draw(); }
 function zoomAt(mx, my, f){ const k2 = Math.max(0.01, Math.min(8, view.k * f)); view.x += mx / view.k - mx / k2; view.y += my / view.k - my / k2; view.k = k2; draw(); }
 function pts(list, d, r){ const k = view.k * d, ox = view.x, oy = view.y, w = cv.width, h = cv.height, hr = r / 2; for (let i = 0; i < list.length; i++){ const j = list[i], px = (X[j] - ox) * k, py = (Y[j] - oy) * k; if (px < -r || py < -r || px > w + r || py > h + r) continue; ctx.fillRect(px - hr, py - hr, r, r); } }
 function draw(){ if (raf) return; raf = requestAnimationFrame(() => { raf = 0; paint(); }); }
@@ -85,6 +85,7 @@ function paint(){
   const nice = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000], L = nice.find(v => v * k >= 70) || 5000, bx = 20 * d, by = cv.height - 22 * d; ctx.fillStyle = '#111'; ctx.fillRect(bx, by, L * k * d, 3 * d); ctx.font = 12 * d + 'px "Segoe UI",Arial,sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(L >= 1000 ? L / 1000 + ' mm' : L + ' µm', bx, by - 3 * d);
   ctx.textAlign = 'center'; ctx.fillStyle = '#888'; ctx.fillText('dorsal', (tlx() + trx()) / 2, Math.max(14 * d, (0 - view.y) * k * d - 4 * d));
   function tlx(){ return (0 - view.x) * k * d; } function trx(){ return (M.W - view.x) * k * d; }
+  if (window.MBV_onpaint) window.MBV_onpaint(view);
 }
 function labelAt(cx, cy){ for (let i = labs.length - 1; i >= 0; i--){ const b = labs[i]; if (cx >= b.x0 && cx <= b.x1 && cy >= b.y0 && cy <= b.y1) return b.s; } return 0; }
 let drag = null; const ptr = new Map();
@@ -99,6 +100,6 @@ function up(e){ ptr.delete(e.pointerId); if (!drag) return; const was = drag; if
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015)); }, {passive: false});
 window.addEventListener('resize', resize);
-window.MBV = {select: id => { if (sel !== id) select(id, true); }, selected: () => sel, cells: () => (X ? X.length : 0), clusters: () => (C ? CL.length : 0), cluster: id => { if (csel !== id) selCluster(id); }, labels: () => labs.slice()};
+window.MBV = {select: id => { if (sel !== id) select(id, true); }, selected: () => sel, cells: () => (X ? X.length : 0), clusters: () => (C ? CL.length : 0), cluster: id => { if (csel !== id) selCluster(id); }, labels: () => labs.slice(), view: () => ({x: view.x, y: view.y, k: view.k}), setView: v => { view.x = v.x; view.y = v.y; view.k = v.k; draw(); }, resize: () => resize(), fit: () => fit()};
 load().catch(e => { $('msg').textContent = 'Loading failed: ' + e; });
 })();
