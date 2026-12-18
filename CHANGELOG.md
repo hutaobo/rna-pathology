@@ -5,6 +5,13 @@ Keep entries short and practical.
 
 ---
 
+## 2026-12-18
+- Gallery: added `/gallery/human_colorectal/crc_liver_metastasis/` (Xenium, hMulti_100g panel, FFPE, region HT413C1-Th1K2A1Us1_7):
+  liver metastasis of colorectal cancer with HistoSeg structures (SPATHO explorer, delta-DI >= 1) named by a pathologist:
+  metastatic CRC, TLS with bile duct, liver parenchyma, large vessel, fibrotic stroma and a low-quality area (two structures merged);
+  all 477 panel genes in the gene picker. No H&E: the background is a cell-density map. Human Colorectal group now lists 2 pages;
+  hub total 149.
+
 ## 2026-12-08
 - Gallery: added `/gallery/human_breast/he_structure_pairs/` (static images): epithelial HistoSeg structures with candidate calls of
   normal, DCIS or invasive in 24 human breast Xenium sections. GSE350571 (6 sections) with registered H&E from BioImage Archive
