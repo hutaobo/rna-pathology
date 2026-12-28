@@ -5,6 +5,12 @@ Keep entries short and practical.
 
 ---
 
+## 2026-12-28
+- Gallery: new group "3D Spatial Data" with `/gallery/spatial_3d/amphioxus_brain/` (33 s looping video, H.264, 1920 x 1080): seven
+  structures of the amphioxus brain from a 3D StructureMap / delta-DI re-analysis of 33 registered Xenium sections (Lin et al.,
+  Sci. Adv. 2026, doi:10.1126/sciadv.aee5076; GEO GSE327901). Names are candidate names that follow the authors' region annotation;
+  hub total 150.
+
 ## 2026-12-18
 - Gallery: added `/gallery/human_colorectal/crc_liver_metastasis/` (Xenium, hMulti_100g panel, FFPE, region HT413C1-Th1K2A1Us1_7):
   liver metastasis of colorectal cancer with HistoSeg structures (SPATHO explorer, delta-DI >= 1) named by a pathologist:

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script defer src="/assets/site.js"></script>
+
+  <title>Amphioxus brain: seven structures in 3D | RNA-Pathology</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rotating 3D view of seven structures in the adult amphioxus brain, computed from 33 registered Xenium sections (Lin et al., Science Advances 2026; GEO GSE327901)." />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B2L5CDD57"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B2L5CDD57');
+  </script>
+
+  <style>
+    .page-wrap { max-width: 1180px; margin: 0 auto; padding: 44px 20px 80px; }
+    .crumbs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 22px; font-size: 0.95rem;
+      color: var(--muted, rgba(231, 236, 245, 0.72)); }
+    .crumbs a, .body a { color: var(--primary, #7aa7ff); }
+    .crumbs a { text-decoration: none; font-weight: 700; }
+    .page-title { margin: 0 0 10px; font-size: 2.1rem; line-height: 1.15; letter-spacing: -0.02em; color: var(--text, #e7ecf5); }
+    .page-subtitle, .body p, .body li, .body td, .body th { color: var(--muted, rgba(231, 236, 245, 0.72)); line-height: 1.65; }
+    .page-subtitle, .body p { max-width: 92ch; }
+    .page-subtitle { margin: 0 0 18px; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fff; border-radius: 14px; }
+    .body h2 { margin: 34px 0 8px; font-size: 1.35rem; color: var(--text, #e7ecf5); }
+    .body p { margin: 0 0 10px; }
+    .tw { overflow-x: auto; }
+    .body table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    .body th, .body td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--border, rgba(231, 236, 245, 0.14)); vertical-align: top; }
+    .body th { color: var(--text, #e7ecf5); }
+    .body td:last-child, .body th:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+    .body i.k { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+  </style>
+</head>
+
+<body>
+  <main class="page-wrap">
+    <div class="crumbs">
+      <a href="/gallery/index.html">Spatial Pathology Atlas</a>
+      <span>•</span>
+      <a href="/gallery/index.html#spatial-3d">3D Spatial Data</a>
+      <span>•</span>
+      <span>Amphioxus brain</span>
+    </div>
+
+    <h1 class="page-title">Amphioxus brain: seven structures in 3D</h1>
+    <p class="page-subtitle">
+      Adult amphioxus brain reconstructed from 33 registered Xenium sections (23,426 cells). The model turns once around its
+      anterior–posterior axis in side view, then once more with anterior at the top, starting from the ventral side.
+    </p>
+    <video src="structures_rotation.mp4" poster="poster.jpg" width="1920" height="1080" autoplay muted loop playsinline controls
+      aria-label="Rotating 3D model of the amphioxus brain with seven labelled structures and anterior, posterior, dorsal and ventral directions"></video>
+
+    <div class="body">
+      <h2>Original data source</h2>
+      <p>
+        Lin C-Y, Hsu W-H, Lu M-YJ, Chen Y-H, Li K-L, Chen Y-C, Su Y-H, Chou S-J, Yu J-K.
+        A 3D amphioxus brain atlas illuminates the blueprint of the ancestral chordate brain and highlights unique vertebrate innovations.
+        <i>Science Advances</i> 12(27), eaee5076 (2026). <a href="https://doi.org/10.1126/sciadv.aee5076">doi:10.1126/sciadv.aee5076</a>
+      </p>
+      <p>
+        Xenium data: GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE327901">GSE327901</a> (sample GSM9668023).
+        Cell clusters, region annotation and aligned coordinates: <a href="https://github.com/LCY-ICOB/amphiBrain">github.com/LCY-ICOB/amphiBrain</a>.
+        The seven structures and the video are a re-analysis by RNA-Pathology, not a figure from the article.
+      </p>
+
+      <h2>Structures</h2>
+      <div class="tw"><table>
+        <thead><tr><th>Structure</th><th>Main regions in the authors' annotation (share of cells)</th><th>Cells</th></tr></thead>
+        <tbody>
+          <tr><td><i class="k" style="background:#0072B2"></i>S1 Anterior forebrain + infundibular organ</td><td>anterior forebrain 90%, migrated cells 5%, infundibular organ (IO) 4%</td><td>3,592</td></tr>
+          <tr><td><i class="k" style="background:#E69F00"></i>S2 Posterior translumenal cells (types II and III)</td><td>translumenal cells III (posterior-lower) 55%, translumenal cells II (posterior-upper) 33%, migrated cells 6%, cells of Joseph 4%</td><td>6,818</td></tr>
+          <tr><td><i class="k" style="background:#009E73"></i>S3 Dorsal ventricular cavity + translumenal cells I</td><td>dorsal ventricular cavity 61%, translumenal cells I (anterior) 28%, migrated cells 9%</td><td>3,118</td></tr>
+          <tr><td><i class="k" style="background:#CC79A7"></i>S4 Central canal (middle) + boundary cells I/II</td><td>central canal 55%, boundary cells I 21%, boundary cells II 16%, migrated cells 8%</td><td>3,322</td></tr>
+          <tr><td><i class="k" style="background:#56B4E9"></i>S5 Anterior translumenal cells I + central canal</td><td>translumenal cells I (anterior) 56%, central canal 44%</td><td>2,597</td></tr>
+          <tr><td><i class="k" style="background:#D55E00"></i>S6 Nucleus of Rohde + central canal (posterior)</td><td>nucleus of Rohde (nRo) 67%, central canal 23%, others 10%</td><td>2,194</td></tr>
+          <tr><td><i class="k" style="background:#8C6BB1"></i>S7 Dorsal layer + cells of Joseph</td><td>dorsal layer 64%, cells of Joseph 36%</td><td>1,785</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>How it was made</h2>
+      <p>
+        The authors' 36 cell clusters were grouped with a StructureMap computed from the aligned x, y and z coordinates, and the tree was cut
+        where the change in the CSR deviation index (ΔDI) was at least 1. Surfaces enclose the territory in which each structure dominates;
+        smaller detached pieces are kept. The x, y and z axes are drawn at the same scale.
+      </p>
+      <p>
+        Limits: one specimen; z is derived from a nominal section thickness of 5 µm; the ΔDI threshold was taken from the 2D workflow and has not
+        been calibrated in 3D; the split between S5 and S7 is borderline (ΔDI 1.01). Structure names follow the regions annotated by the authors
+        and are candidate names. Dorsal–ventral and anterior–posterior directions are inferred from those region names.
+      </p>
+    </div>
+  </main>
+</body>
+</html>
