@@ -5,6 +5,9 @@ Keep entries short and practical.
 
 ---
 
+## 2026-12-30
+- Gallery hub: "3D Spatial Data" now has its own button under the page title (moved out of the organ jump links).
+
 ## 2026-12-28
 - Gallery: new group "3D Spatial Data" with `/gallery/spatial_3d/amphioxus_brain/` (33 s looping video, H.264, 1920 x 1080): seven
   structures of the amphioxus brain from a 3D StructureMap / delta-DI re-analysis of 33 registered Xenium sections (Lin et al.,
